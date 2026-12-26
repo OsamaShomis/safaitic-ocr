@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+*.egg-info/
+
+# Datasets & generated image sets (large)
+data/
+data_legacy/
+fixed_test_set/
+fixed_test_set_v2/
+fixed_val_set/
+full_test_set/
+final_test_set/
+glyph_images/
+safaitic_attached_glyphs_28_normal_square/
+preview/
+preview_v5/
+scratch/
+
+# Training runs, outputs & legacy pretraining archive
+runs/
+outputs/
+OCR_Project/
+
+# Model weights & compiled binaries (host via GitHub Releases)
+*.pt
+*.onnx
+*.apk
+models/
+models_legacy/
+
+# Flutter build & tool caches
+safaitic_flutter_app/build/
+safaitic_flutter_app/android/build/
+safaitic_flutter_app/android/.gradle/
+safaitic_flutter_app/.dart_tool/
+safaitic_flutter_app/.flutter-plugins
+safaitic_flutter_app/.flutter-plugins-dependencies
+
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,94 @@
+{
+  "image_path": "ZSIJ 79/images/im0044541.jpg",
+  "dataset": "inscriptions2",
+  "inscription_siglum": "ZSIJ 79",
+  "direction": "RTL",
+  "transliteration": "l ʿwḏ bn drb bn ḥrt h- bkrt",
+  "translation": "By ʿwḏ son of Drb son of Ḥrt  is the young she-camel",
+  "annotated_at": "2026-09-09T11:30:11.302042",
+  "label_file": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\labels\\im0044541.txt",
+  "image_copy": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\images\\im0044541.jpg",
+  "boxes": [
+    {
+      "order": 1,
+      "class_id": 13,
+      "class_name": "lam",
+      "xc": 0.73039,
+      "yc": 0.3713,
+      "w": 0.16854,
+      "h": 0.1385
+    },
+    {
+      "order": 2,
+      "class_id": 13,
+      "class_name": "lam",
+      "xc": 0.71609,
+      "yc": 0.63906,
+      "w": 0.13493,
+      "h": 0.13877
+    },
+    {
+      "order": 3,
+      "class_id": 20,
+      "class_name": "sin",
+      "xc": 0.69811,
+      "yc": 0.4643,
+      "w": 0.0993,
+      "h": 0.09408
+    },
+    {
+      "order": 4,
+      "class_id": 13,
+      "class_name": "lam",
+      "xc": 0.69792,
+      "yc": 0.46391,
+      "w": 0.09946,
+      "h": 0.09281
+    },
+    {
+      "order": 5,
+      "class_id": 17,
+      "class_name": "ra",
+      "xc": 0.58981,
+      "yc": 0.53702,
+      "w": 0.0852,
+      "h": 0.08696
+    },
+    {
+      "order": 6,
+      "class_id": 13,
+      "class_name": "lam",
+      "xc": 0.57741,
+      "yc": 0.61591,
+      "w": 0.16843,
+      "h": 0.09785
+    },
+    {
+      "order": 7,
+      "class_id": 13,
+      "class_name": "lam",
+      "xc": 0.57341,
+      "yc": 0.69762,
+      "w": 0.18164,
+      "h": 0.11664
+    },
+    {
+      "order": 8,
+      "class_id": 24,
+      "class_name": "waw",
+      "xc": 0.4355,
+      "yc": 0.27104,
+      "w": 0.09341,
+      "h": 0.11789
+    },
+    {
+      "order": 9,
+      "class_id": 20,
+      "class_name": "sin",
+      "xc": 0.43547,
+      "yc": 0.27891,
+      "w": 0.10647,
+      "h": 0.15003
+    }
+  ]
+}

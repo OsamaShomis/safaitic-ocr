@@ -1,0 +1,85 @@
+{
+  "image_path": "ZSSH 50/images/im0087419.jpg",
+  "dataset": "inscriptions2",
+  "inscription_siglum": "ZSSH 50",
+  "direction": "BOUSTROPHEDON",
+  "transliteration": "l ʿd bn wṯq",
+  "translation": "By ʿd son of Wṯq",
+  "annotated_at": "2026-09-08T01:37:46.011891",
+  "label_file": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\labels\\im0087419.txt",
+  "image_copy": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\images\\im0087419.jpg",
+  "boxes": [
+    {
+      "order": 1,
+      "class_id": 13,
+      "class_name": "lam",
+      "xc": 0.3392046444121916,
+      "yc": 0.5184615384615385,
+      "w": 0.07398548621190132,
+      "h": 0.18153846153846154
+    },
+    {
+      "order": 2,
+      "class_id": 1,
+      "class_name": "ayn",
+      "xc": 0.4037851959361393,
+      "yc": 0.5269230769230769,
+      "w": 0.06771552975326561,
+      "h": 0.09384615384615391
+    },
+    {
+      "order": 3,
+      "class_id": 3,
+      "class_name": "dal",
+      "xc": 0.49469956458635705,
+      "yc": 0.5423076923076923,
+      "w": 0.08150943396226418,
+      "h": 0.18923076923076926
+    },
+    {
+      "order": 4,
+      "class_id": 2,
+      "class_name": "ba",
+      "xc": 0.5962728592162554,
+      "yc": 0.5507692307692308,
+      "w": 0.10157329462989839,
+      "h": 0.14461538461538465
+    },
+    {
+      "order": 5,
+      "class_id": 15,
+      "class_name": "nun",
+      "xc": 0.6489404934687953,
+      "yc": 0.5523076923076924,
+      "w": 0.04890566037735855,
+      "h": 0.09846153846153849
+    },
+    {
+      "order": 6,
+      "class_id": 24,
+      "class_name": "waw",
+      "xc": 0.7417358490566037,
+      "yc": 0.5553846153846154,
+      "w": 0.1015732946298985,
+      "h": 0.13230769230769224
+    },
+    {
+      "order": 7,
+      "class_id": 22,
+      "class_name": "tha",
+      "xc": 0.836412191582003,
+      "yc": 0.5223076923076923,
+      "w": 0.06771552975326556,
+      "h": 0.17384615384615387
+    },
+    {
+      "order": 8,
+      "class_id": 16,
+      "class_name": "qaf",
+      "xc": 0.9028737300435413,
+      "yc": 0.4892307692307692,
+      "w": 0.09530333817126269,
+      "h": 0.2123076923076923
+    }
+  ]
+}

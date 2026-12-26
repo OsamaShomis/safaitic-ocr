@@ -1,0 +1,89 @@
+project:
+  name: safaitic_ocr
+  language: safaitic
+  output_script: old_north_arabian_unicode
+  version: 0.2.0
+
+paths:
+  raw_images: data/raw
+  ocianna_images: data/raw/ociana
+  field_images: data/raw/field_images
+  organized_images: data/organized/inscriptions
+  crops: data/interim/crops
+  preprocessed: data/interim/preprocessed
+  annotations: data/annotations
+  processed: data/processed
+  synthetic: data/synthetic
+  checkpoints: outputs/checkpoints
+  samples: outputs/samples
+  predictions: outputs/predictions
+  reports: outputs/reports
+  font: fonts/NotoSansOldNorthArabian-Regular.ttf
+  native_charset: data/charset/safaitic_unicode_charset.py
+
+image:
+  height: 64
+  channels: 1
+  max_width: 1024
+  keep_original: true
+  preserve_aspect_ratio: true
+
+safaitic:
+  unicode_range: U+10A80-U+10A9F
+  glyph_count: 28
+  default_variant: common
+  supported_variants:
+    - common
+    - fine
+    - formal
+    - square
+  include_unknown: true
+  include_damaged: true
+  include_missing: true
+  include_separator: true
+  default_direction: unknown
+
+output:
+  target_field: native_text
+  latin_reference_field: latin_reference
+  utf8: true
+  render_with_font: true
+  latin_is_training_target: false
+
+preprocessing:
+  save_intermediate: true
+  default_variant: original
+  variants:
+    - original
+    - grayscale
+    - contrast
+    - illumination
+    - sauvola
+  enable_morphological_closing: false
+  enable_canny: false
+  enable_deskew: false
+
+training:
+  seed: 42
+  batch_size: 16
+  gradient_accumulation_steps: 2
+  learning_rate: 0.001
+  epochs: 100
+  num_workers: 0
+  use_amp: true
+  patience: 10
+  validation_split: 0.15
+  test_split: 0.15
+  target: native_text
+
+synthetic:
+  enabled: true
+  samples: 3000
+  min_sequence_length: 2
+  max_sequence_length: 20
+  font_path: fonts/NotoSansOldNorthArabian-Regular.ttf
+  target_script: old_north_arabian_unicode
+  use_real_texture_library: true
+  allow_damage: true
+  allow_direction_variants: false
+  default_variant: common

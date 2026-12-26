@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Safaitic OCR - Specialized Recognition System for Ancient Inscriptions">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Safaitic OCR">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Safaitic OCR</title>
+  <link rel="manifest" href="manifest.json">
+  <!-- ONNX Runtime WebAssembly & Local Inference Bridge -->
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/ort.min.js"></script>
+  <script src="safaitic_onnx_bridge.js"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #F4F0EA;
+      color: #1E364B;
+      margin: 0;
+      padding: 0;
+      font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    #loading {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      padding: 20px;
+    }
+    .icon-container {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: #EAE5DC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(30, 54, 75, 0.08);
+    }
+    .scanner-icon {
+      width: 36px;
+      height: 36px;
+      fill: #1E364B;
+    }
+    .app-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: #1E364B;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+    .loading-text {
+      font-size: 14px;
+      color: #5A6774;
+      font-weight: 500;
+      margin-top: 4px;
+    }
+    .spinner {
+      margin-top: 24px;
+      width: 32px;
+      height: 32px;
+      border: 3px solid rgba(30, 54, 75, 0.15);
+      border-top-color: #1E364B;
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div id="loading">
+    <!-- Simple Minimalist Scanner Icon (No Ancient Glyphs) -->
+    <div class="icon-container">
+      <svg class="scanner-icon" viewBox="0 0 24 24">
+        <path d="M4 4h4V2H4c-1.1 0-2 .9-2 2v4h2V4zm16 0h-4V2h4c1.1 0 2 .9 2 2v4h-2V4zM4 20h4v2H4c-1.1 0-2-.9-2-2v-4h2v4zm16 0h-4v2h4c1.1 0 2-.9 2-2v-4h-2v4zM7 12h10v2H7v-2zm2-4h6v2H9V8zm2 8h2v2h-2v-2z"/>
+      </svg>
+    </div>
+    <div class="app-title">نقوش صفائية • Safaitic OCR</div>
+    <div class="loading-text">...جاري تحميل بيئة الفحص الأثرية</div>
+    <div class="spinner"></div>
+  </div>
+
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

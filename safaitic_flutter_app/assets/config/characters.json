@@ -1,0 +1,402 @@
+{
+  "version": "1.0",
+  "language": "Safaitic",
+  "script": "Old North Arabian",
+  "characters_count": 28,
+  "confidence_threshold": 0.45,
+  "input_size": 640,
+  "characters": [
+    {
+      "class_id": 0,
+      "glyph_name": "alif",
+      "arabic_letter": "ا",
+      "transliteration": "ʾ",
+      "unicode": "U+10A91",
+      "glyph_char": "𐪑",
+      "shapes": {
+        "isolated": "𐪑",
+        "initial": "𐪑",
+        "medial": "𐪑",
+        "final": "𐪑"
+      }
+    },
+    {
+      "class_id": 1,
+      "glyph_name": "ayn",
+      "arabic_letter": "ع",
+      "transliteration": "ʿ",
+      "unicode": "U+10A92",
+      "glyph_char": "𐪒",
+      "shapes": {
+        "isolated": "𐪒",
+        "initial": "𐪒",
+        "medial": "𐪒",
+        "final": "𐪒"
+      }
+    },
+    {
+      "class_id": 2,
+      "glyph_name": "ba",
+      "arabic_letter": "ب",
+      "transliteration": "b",
+      "unicode": "U+10A88",
+      "glyph_char": "𐪈",
+      "shapes": {
+        "isolated": "𐪈",
+        "initial": "𐪈",
+        "medial": "𐪈",
+        "final": "𐪈"
+      }
+    },
+    {
+      "class_id": 3,
+      "glyph_name": "dal",
+      "arabic_letter": "د",
+      "transliteration": "d",
+      "unicode": "U+10A95",
+      "glyph_char": "𐪕",
+      "shapes": {
+        "isolated": "𐪕",
+        "initial": "𐪕",
+        "medial": "𐪕",
+        "final": "𐪕"
+      }
+    },
+    {
+      "class_id": 4,
+      "glyph_name": "dhal",
+      "arabic_letter": "ذ",
+      "transliteration": "ḏ",
+      "unicode": "U+10A99",
+      "glyph_char": "𐪙",
+      "shapes": {
+        "isolated": "𐪙",
+        "initial": "𐪙",
+        "medial": "𐪙",
+        "final": "𐪙"
+      }
+    },
+    {
+      "class_id": 5,
+      "glyph_name": "dad",
+      "arabic_letter": "ا",
+      "transliteration": "dad",
+      "unicode": "U+10A93",
+      "glyph_char": "𐪓",
+      "shapes": {
+        "isolated": "𐪓",
+        "initial": "𐪓",
+        "medial": "𐪓",
+        "final": "𐪓"
+      }
+    },
+    {
+      "class_id": 6,
+      "glyph_name": "fa",
+      "arabic_letter": "ف",
+      "transliteration": "f",
+      "unicode": "U+10A90",
+      "glyph_char": "𐪐",
+      "shapes": {
+        "isolated": "𐪐",
+        "initial": "𐪐",
+        "medial": "𐪐",
+        "final": "𐪐"
+      }
+    },
+    {
+      "class_id": 7,
+      "glyph_name": "gim",
+      "arabic_letter": "ج",
+      "transliteration": "g",
+      "unicode": "U+10A94",
+      "glyph_char": "𐪔",
+      "shapes": {
+        "isolated": "𐪔",
+        "initial": "𐪔",
+        "medial": "𐪔",
+        "final": "𐪔"
+      }
+    },
+    {
+      "class_id": 8,
+      "glyph_name": "ghayn",
+      "arabic_letter": "غ",
+      "transliteration": "ġ",
+      "unicode": "U+10A96",
+      "glyph_char": "𐪖",
+      "shapes": {
+        "isolated": "𐪖",
+        "initial": "𐪖",
+        "medial": "𐪖",
+        "final": "𐪖"
+      }
+    },
+    {
+      "class_id": 9,
+      "glyph_name": "ha",
+      "arabic_letter": "هـ",
+      "transliteration": "h",
+      "unicode": "U+10A80",
+      "glyph_char": "𐪀",
+      "shapes": {
+        "isolated": "𐪀",
+        "initial": "𐪀",
+        "medial": "𐪀",
+        "final": "𐪀"
+      }
+    },
+    {
+      "class_id": 10,
+      "glyph_name": "hha",
+      "arabic_letter": "ح",
+      "transliteration": "ḥ",
+      "unicode": "U+10A82",
+      "glyph_char": "𐪂",
+      "shapes": {
+        "isolated": "𐪂",
+        "initial": "𐪂",
+        "medial": "𐪂",
+        "final": "𐪂"
+      }
+    },
+    {
+      "class_id": 11,
+      "glyph_name": "kha",
+      "arabic_letter": "خ",
+      "transliteration": "ḫ",
+      "unicode": "U+10A8D",
+      "glyph_char": "𐪍",
+      "shapes": {
+        "isolated": "𐪍",
+        "initial": "𐪍",
+        "medial": "𐪍",
+        "final": "𐪍"
+      }
+    },
+    {
+      "class_id": 12,
+      "glyph_name": "kaf",
+      "arabic_letter": "ك",
+      "transliteration": "k",
+      "unicode": "U+10A8B",
+      "glyph_char": "𐪋",
+      "shapes": {
+        "isolated": "𐪋",
+        "initial": "𐪋",
+        "medial": "𐪋",
+        "final": "𐪋"
+      }
+    },
+    {
+      "class_id": 13,
+      "glyph_name": "lam",
+      "arabic_letter": "ل",
+      "transliteration": "l",
+      "unicode": "U+10A81",
+      "glyph_char": "𐪁",
+      "shapes": {
+        "isolated": "𐪁",
+        "initial": "𐪁",
+        "medial": "𐪁",
+        "final": "𐪁"
+      }
+    },
+    {
+      "class_id": 14,
+      "glyph_name": "mim",
+      "arabic_letter": "م",
+      "transliteration": "m",
+      "unicode": "U+10A83",
+      "glyph_char": "𐪃",
+      "shapes": {
+        "isolated": "𐪃",
+        "initial": "𐪃",
+        "medial": "𐪃",
+        "final": "𐪃"
+      }
+    },
+    {
+      "class_id": 15,
+      "glyph_name": "nun",
+      "arabic_letter": "ن",
+      "transliteration": "n",
+      "unicode": "U+10A8C",
+      "glyph_char": "𐪌",
+      "shapes": {
+        "isolated": "𐪌",
+        "initial": "𐪌",
+        "medial": "𐪌",
+        "final": "𐪌"
+      }
+    },
+    {
+      "class_id": 16,
+      "glyph_name": "qaf",
+      "arabic_letter": "ق",
+      "transliteration": "q",
+      "unicode": "U+10A84",
+      "glyph_char": "𐪄",
+      "shapes": {
+        "isolated": "𐪄",
+        "initial": "𐪄",
+        "medial": "𐪄",
+        "final": "𐪄"
+      }
+    },
+    {
+      "class_id": 17,
+      "glyph_name": "ra",
+      "arabic_letter": "ر",
+      "transliteration": "r",
+      "unicode": "U+10A87",
+      "glyph_char": "𐪇",
+      "shapes": {
+        "isolated": "𐪇",
+        "initial": "𐪇",
+        "medial": "𐪇",
+        "final": "𐪇"
+      }
+    },
+    {
+      "class_id": 18,
+      "glyph_name": "shin",
+      "arabic_letter": "ش",
+      "transliteration": "s²",
+      "unicode": "U+10A86",
+      "glyph_char": "𐪆",
+      "shapes": {
+        "isolated": "𐪆",
+        "initial": "𐪆",
+        "medial": "𐪆",
+        "final": "𐪆"
+      }
+    },
+    {
+      "class_id": 19,
+      "glyph_name": "sad",
+      "arabic_letter": "ص",
+      "transliteration": "ṣ",
+      "unicode": "U+10A8E",
+      "glyph_char": "𐪎",
+      "shapes": {
+        "isolated": "𐪎",
+        "initial": "𐪎",
+        "medial": "𐪎",
+        "final": "𐪎"
+      }
+    },
+    {
+      "class_id": 20,
+      "glyph_name": "sin",
+      "arabic_letter": "س",
+      "transliteration": "s",
+      "unicode": "U+10A8A",
+      "glyph_char": "𐪊",
+      "shapes": {
+        "isolated": "𐪊",
+        "initial": "𐪊",
+        "medial": "𐪊",
+        "final": "𐪊"
+      }
+    },
+    {
+      "class_id": 21,
+      "glyph_name": "ta",
+      "arabic_letter": "ت",
+      "transliteration": "t",
+      "unicode": "U+10A89",
+      "glyph_char": "𐪉",
+      "shapes": {
+        "isolated": "𐪉",
+        "initial": "𐪉",
+        "medial": "𐪉",
+        "final": "𐪉"
+      }
+    },
+    {
+      "class_id": 22,
+      "glyph_name": "tha",
+      "arabic_letter": "ث",
+      "transliteration": "ṯ",
+      "unicode": "U+10A9B",
+      "glyph_char": "𐪛",
+      "shapes": {
+        "isolated": "𐪛",
+        "initial": "𐪛",
+        "medial": "𐪛",
+        "final": "𐪛"
+      }
+    },
+    {
+      "class_id": 23,
+      "glyph_name": "tta",
+      "arabic_letter": "ط",
+      "transliteration": "ṭ",
+      "unicode": "U+10A97",
+      "glyph_char": "𐪗",
+      "shapes": {
+        "isolated": "𐪗",
+        "initial": "𐪗",
+        "medial": "𐪗",
+        "final": "𐪗"
+      }
+    },
+    {
+      "class_id": 24,
+      "glyph_name": "waw",
+      "arabic_letter": "و",
+      "transliteration": "w",
+      "unicode": "U+10A85",
+      "glyph_char": "𐪅",
+      "shapes": {
+        "isolated": "𐪅",
+        "initial": "𐪅",
+        "medial": "𐪅",
+        "final": "𐪅"
+      }
+    },
+    {
+      "class_id": 25,
+      "glyph_name": "ya",
+      "arabic_letter": "ي",
+      "transliteration": "y",
+      "unicode": "U+10A9A",
+      "glyph_char": "𐪚",
+      "shapes": {
+        "isolated": "𐪚",
+        "initial": "𐪚",
+        "medial": "𐪚",
+        "final": "𐪚"
+      }
+    },
+    {
+      "class_id": 26,
+      "glyph_name": "zayn",
+      "arabic_letter": "ز",
+      "transliteration": "z",
+      "unicode": "U+10A98",
+      "glyph_char": "𐪘",
+      "shapes": {
+        "isolated": "𐪘",
+        "initial": "𐪘",
+        "medial": "𐪘",
+        "final": "𐪘"
+      }
+    },
+    {
+      "class_id": 27,
+      "glyph_name": "za",
+      "arabic_letter": "ظ",
+      "transliteration": "ẓ",
+      "unicode": "U+10A9C",
+      "glyph_char": "𐪜",
+      "shapes": {
+        "isolated": "𐪜",
+        "initial": "𐪜",
+        "medial": "𐪜",
+        "final": "𐪜"
+      }
+    }
+  ]
+}

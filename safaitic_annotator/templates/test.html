@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAFAITIC OCR | نظام استخراج وترجمة النقوش الصفائية</title>
+<!-- Google Fonts: Cinzel & Playfair Display for Classical Serif, Inter & Tajawal for Clean Typography -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: 'Safaitic-Normal';
+    src: url('/fonts/Safaitic-Normal.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Safaitic-Square';
+    src: url('/fonts/Safaitic-Square.ttf') format('truetype');
+  }
+
+  /* ──────────────────────────────────────────────────────────────
+     Visual Identity Tokens (Extracted directly from user's image)
+     ────────────────────────────────────────────────────────────── */
+  :root {
+    --bg-hero: #EBE7DF;            /* Warm Desert Alabaster Sand */
+    --bg-content: #FAF8F5;         /* Soft Ivory Parchment */
+    --bg-card: #FFFFFF;            /* Clean White */
+    --bg-card-sub: #F4EFE8;        /* Soft Sand Tint */
+    --border-subtle: #E3DDD4;      /* Delicate Border */
+    --border-stone: #CDC5B7;       /* Stone Accent Border */
+    --text-navy: #193246;          /* Deep Classical Prussian Navy */
+    --text-navy-light: #25445C;    /* Medium Navy */
+    --text-muted: #596A73;         /* Muted Charcoal Slate */
+    --text-dark: #1E293B;          /* Dark Text */
+    
+    /* Action Buttons */
+    --btn-navy: #223B4C;           /* Primary Pill Navy */
+    --btn-navy-hover: #172B38;     /* Darker Hover */
+    --btn-sand: #DED9D0;           /* Secondary Pill Sand */
+    --btn-sand-border: #CAC4B7;    /* Secondary Border */
+    --btn-sand-hover: #D2CCC1;     
+    
+    /* Feature Badge Accents */
+    --badge-gold-bg: #F7EBD4;
+    --badge-gold-text: #B47B2B;
+    --badge-teal-bg: #E0EFEA;
+    --badge-teal-text: #2C6E63;
+    --badge-slate-bg: #E5E7EB;
+    --badge-slate-text: #3C4F5E;
+    
+    --accent-emerald: #10B981;
+    --accent-amber: #D97706;
+    --shadow-soft: 0 10px 30px rgba(25, 50, 70, 0.06);
+    --shadow-card: 0 8px 24px rgba(35, 60, 80, 0.08);
+    --shadow-button: 0 8px 20px rgba(34, 59, 76, 0.22);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg-content);
+    color: var(--text-dark);
+    font-family: 'Tajawal', 'Inter', -apple-system, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ──────────────────────────────────────────────────────────────
+     View Management: Screen 1 (Welcome) vs Screen 2 (Studio)
+     ────────────────────────────────────────────────────────────── */
+  .screen-view {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.35s ease-in-out;
+  }
+  .screen-view.active {
+    display: block;
+    opacity: 1;
+  }
+
+  /* ──────────────────────────────────────────────────────────────
+     SCREEN 1: WELCOME HERO & ARCHAEOLOGICAL OVERVIEW
+     ────────────────────────────────────────────────────────────── */
+  .hero-section {
+    background: var(--bg-hero);
+    padding: 90px 24px 80px 24px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-subtle);
+    position: relative;
+  }
+
+  .hero-brand-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid var(--border-stone);
+    padding: 6px 18px;
+    border-radius: 9999px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-navy);
+    margin-bottom: 24px;
+    backdrop-filter: blur(8px);
+  }
+
+  .hero-title {
+    font-family: 'Cinzel', 'Playfair Display', serif;
+    font-size: clamp(48px, 7vw, 84px);
+    font-weight: 700;
+    color: var(--text-navy);
+    letter-spacing: 0.06em;
+    line-height: 1.1;
+    margin-bottom: 22px;
+    text-transform: uppercase;
+  }
+
+  .hero-subtitle-en {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(17px, 2.2vw, 22px);
+    font-weight: 400;
+    color: var(--text-muted);
+    max-width: 820px;
+    margin: 0 auto 12px auto;
+    line-height: 1.55;
+    direction: ltr;
+  }
+
+  .hero-subtitle-ar {
+    font-size: clamp(16px, 2vw, 20px);
+    font-weight: 600;
+    color: var(--text-navy-light);
+    max-width: 860px;
+    margin: 0 auto 36px auto;
+    line-height: 1.65;
+  }
+
+  .hero-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .btn-pill-primary {
+    background: var(--btn-navy);
+    color: #FFFFFF;
+    border: none;
+    padding: 16px 40px;
+    border-radius: 9999px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow-button);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .btn-pill-primary:hover {
+    background: var(--btn-navy-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(34, 59, 76, 0.3);
+  }
+
+  .btn-pill-secondary {
+    background: var(--btn-sand);
+    color: var(--text-navy);
+    border: 1px solid var(--btn-sand-border);
+    padding: 16px 34px;
+    border-radius: 9999px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-pill-secondary:hover {
+    background: var(--btn-sand-hover);
+    transform: translateY(-2px);
+  }
+
+  /* ──────────────────────────────────────────────────────────────
+     3 Feature Cards (Identical to user's uploaded image)
+     ────────────────────────────────────────────────────────────── */
+  .features-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 80px 24px 60px 24px;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 36px;
+  }
+
+  .feature-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    padding: 36px 30px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card);
+  }
+
+  .feature-icon-circle {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 22px;
+  }
+  .feature-icon-circle.gold { background: var(--badge-gold-bg); color: var(--badge-gold-text); }
+  .feature-icon-circle.teal { background: var(--badge-teal-bg); color: var(--badge-teal-text); }
+  .feature-icon-circle.slate { background: var(--badge-slate-bg); color: var(--badge-slate-text); }
+
+  .feature-title {
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text-navy);
+    letter-spacing: 0.04em;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  .feature-desc-en {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 10px;
+    direction: ltr;
+    text-align: left;
+  }
+
+  .feature-desc-ar {
+    font-size: 14px;
+    color: var(--text-dark);
+    font-weight: 600;
+    line-height: 1.6;
+    border-top: 1px dashed var(--border-subtle);
+    padding-top: 10px;
+    width: 100%;
+  }
+
+  /* Model Specs Ribbon */
+  .specs-banner {
+    max-width: 1280px;
+    margin: 10px auto 80px auto;
+    padding: 0 24px;
+  }
+  .specs-box {
+    background: var(--bg-hero);
+    border: 1px solid var(--border-stone);
+    border-radius: 18px;
+    padding: 24px 32px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .spec-item { text-align: center; }
+  .spec-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--text-navy);
+  }
+  .spec-label { font-size: 13px; font-weight: 700; color: var(--text-muted); }
+
+  /* ──────────────────────────────────────────────────────────────
+     SCREEN 2: RECOGNITION STUDIO (الفحص واستخراج النصوص)
+     ────────────────────────────────────────────────────────────── */
+  .studio-header {
+    background: var(--bg-hero);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 20px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .btn-back-welcome {
+    background: #FFFFFF;
+    color: var(--text-navy);
+    border: 1px solid var(--border-stone);
+    padding: 10px 22px;
+    border-radius: 9999px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-back-welcome:hover {
+    background: var(--btn-navy);
+    color: #FFFFFF;
+  }
+
+  .studio-title-box { display: flex; align-items: center; gap: 14px; }
+  .studio-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text-navy);
+    letter-spacing: 0.05em;
+  }
+
+  .studio-container {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 32px 24px 80px 24px;
+  }
+
+  /* 1-Click Test Stones Quick Carousel */
+  .sample-stones-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 18px 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-soft);
+  }
+  .sample-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text-navy);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .stones-chip-row {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+  .stone-chip {
+    background: var(--bg-hero);
+    border: 1px solid var(--border-stone);
+    border-radius: 12px;
+    padding: 8px 16px;
+    cursor: pointer;
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-navy);
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .stone-chip:hover, .stone-chip.active {
+    background: var(--btn-navy);
+    color: #FFFFFF;
+    border-color: var(--btn-navy);
+  }
+  .stone-chip-sub { font-size: 10px; opacity: 0.8; }
+
+  /* Studio Main Layout */
+  .studio-grid {
+    display: grid;
+    grid-template-columns: 460px 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+  @media (max-width: 1024px) {
+    .studio-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Left Panel: Upload & Image Display */
+  .upload-display-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .card-section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-navy);
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .dropzone {
+    border: 2px dashed var(--border-stone);
+    background: var(--bg-card-sub);
+    border-radius: 14px;
+    padding: 28px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .dropzone:hover {
+    border-color: var(--btn-navy);
+    background: #EFE9E0;
+  }
+  .dropzone-icon { font-size: 36px; margin-bottom: 8px; }
+  .dropzone-text { font-size: 14px; font-weight: 800; color: var(--text-navy); }
+  .dropzone-hint { font-size: 12px; color: var(--text-muted); }
+
+  /* Image Viewport */
+  .image-viewport-box {
+    background: #000000;
+    border-radius: 14px;
+    border: 1px solid var(--border-stone);
+    overflow: hidden;
+    min-height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .image-viewport-box img {
+    max-width: 100%;
+    max-height: 380px;
+    display: block;
+    object-fit: contain;
+  }
+
+  .view-toggle-pills {
+    display: flex;
+    gap: 6px;
+    background: var(--bg-card-sub);
+    padding: 4px;
+    border-radius: 9999px;
+    border: 1px solid var(--border-stone);
+    margin-top: 6px;
+  }
+  .btn-view-pill {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-view-pill.active {
+    background: var(--btn-navy);
+    color: #FFFFFF;
+  }
+
+  .controls-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--bg-card-sub);
+    padding: 12px 16px;
+    border-radius: 12px;
+  }
+
+  .btn-detect-action {
+    background: var(--btn-navy);
+    color: #FFFFFF;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow-button);
+    transition: all 0.2s;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .btn-detect-action:hover {
+    background: var(--btn-navy-hover);
+    transform: translateY(-2px);
+  }
+
+  /* ──────────────────────────────────────────────────────────────
+     Right Column: The 3 Output Sections in STRICT ORDER
+     1. النص المستخرج بالخط الصفائي
+     2. الكلمات المستخرجة
+     3. الصوتيات
+     ────────────────────────────────────────────────────────────── */
+  .outputs-column {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .output-block-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    padding: 26px 28px;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .output-block-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 12px;
+  }
+
+  .output-block-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--badge-gold-bg);
+    color: var(--badge-gold-text);
+    font-weight: 900;
+    font-size: 13px;
+    margin-left: 8px;
+  }
+
+  .output-block-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--text-navy);
+    display: flex;
+    align-items: center;
+  }
+
+  .btn-copy-action {
+    background: var(--bg-hero);
+    color: var(--text-navy);
+    border: 1px solid var(--border-stone);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-copy-action:hover {
+    background: var(--btn-navy);
+    color: #FFFFFF;
+    border-color: var(--btn-navy);
+  }
+
+  /* 1. Native Safaitic Script Display */
+  .safaitic-digital-box {
+    font-family: 'Safaitic-Normal', 'Safaitic-Square', sans-serif;
+    font-size: clamp(34px, 4.5vw, 46px);
+    color: var(--text-navy);
+    background: var(--bg-card-sub);
+    border: 1px solid var(--border-stone);
+    border-radius: 14px;
+    padding: 22px 26px;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: text;
+    cursor: text;
+    line-height: 1.2;
+    direction: rtl;
+    word-spacing: 0.8em;
+    letter-spacing: 0.05em;
+  }
+  .safaitic-digital-box.square { font-family: 'Safaitic-Square', sans-serif; }
+
+  /* 2. Extracted Words Grid */
+  .words-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 14px;
+    margin-top: 10px;
+  }
+
+  .word-unit-card {
+    background: var(--bg-card-sub);
+    border: 1px solid var(--border-stone);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    transition: transform 0.2s, border-color 0.2s;
+    user-select: text;
+  }
+  .word-unit-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--text-navy);
+  }
+
+  .word-glyph-text {
+    font-family: 'Safaitic-Normal', sans-serif;
+    font-size: 32px;
+    color: var(--text-navy);
+    line-height: 1;
+  }
+  .word-arabic-text {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-dark);
+  }
+  .word-meaning-text {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+    background: #FFFFFF;
+    padding: 3px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-subtle);
+    width: 100%;
+  }
+  .word-tag-badge {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--badge-teal-text);
+    background: var(--badge-teal-bg);
+    padding: 2px 10px;
+    border-radius: 9999px;
+  }
+
+  .full-translation-banner {
+    background: #F2EDE4;
+    border-right: 4px solid var(--btn-navy);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .trans-title { font-size: 12px; font-weight: 800; color: var(--text-navy); }
+  .trans-content { font-size: 17px; font-weight: 800; color: var(--text-dark); }
+
+  /* 3. Phonetics / Transliteration */
+  .translit-digital-box {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-navy-light);
+    background: var(--bg-card-sub);
+    border: 1px solid var(--border-stone);
+    border-radius: 14px;
+    padding: 18px 24px;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    direction: ltr;
+    text-align: left;
+    user-select: text;
+    cursor: text;
+  }
+
+  .empty-state-text {
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    padding: 16px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════════
+     SCREEN 1: WELCOME & ARCHAEOLOGICAL OVERVIEW
+     Matches user image 1:1 in colors, fonts & hierarchy
+     ══════════════════════════════════════════════════════════════ -->
+<div id="screen-welcome" class="screen-view active">
+
+  <!-- Hero Header Section -->
+  <header class="hero-section">
+    <div class="hero-brand-tag">
+      <span>🏛️ الذكاء الاصطناعي في خدمة الآثار العربية القديمة</span>
+      <span>•</span>
+      <span>Super Hybrid v5</span>
+    </div>
+    
+    <h1 class="hero-title">SAFAITIC OCR</h1>
+    
+    <p class="hero-subtitle-en">
+      Bridging Ancient Script and Modern Intelligence. A specialized recognition system for Old North Arabian inscriptions.
+    </p>
+
+    <p class="hero-subtitle-ar">
+      جسر يربط بين النقوش الصخرية القديمة والذكاء الاصطناعي المعاصر. نظام متقدم لقراءة وتحليل وترجمة نقوش العربية الشمالية القديمة.
+    </p>
+
+    <div class="hero-actions">
+      <button class="btn-pill-primary" onclick="showScreen('studio')">
+        <span>Start Recognition</span> <span style="font-size:13px; opacity:0.85;">(ابدأ الفحص)</span>
+        <span style="font-size:18px;">➔</span>
+      </button>
+      <button class="btn-pill-secondary" onclick="scrollToSpecs()">
+        <span>Training Monitor</span>
+      </button>
+      <a href="/annotator" class="btn-pill-secondary" style="text-decoration:none;">
+        <span>منصة التوسيم (Annotator)</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- 3 Feature Cards (Exact copy of user image) -->
+  <section class="features-container">
+    <div class="features-grid">
+
+      <!-- Card 1: Synthetic-First -->
+      <div class="feature-card">
+        <div class="feature-icon-circle gold">
+          <span>⚙️</span>
+        </div>
+        <h3 class="feature-title">SYNTHETIC-FIRST</h3>
+        <p class="feature-desc-en">
+          We employ a unique "Synthetic-First" approach, training YOLOv8 on 15,000 generated images to master the geometry of Safaitic glyphs before real-world fine-tuning.
+        </p>
+        <p class="feature-desc-ar">
+          نهج تدريب اصطناعي تأسيسي على 15,000 عينة لتمكين النموذج من استيعاب هندسة الحروف قبل الانتقال للصخور الحقيقية.
+        </p>
+      </div>
+
+      <!-- Card 2: Unicode Native -->
+      <div class="feature-card">
+        <div class="feature-icon-circle teal">
+          <span>文A</span>
+        </div>
+        <h3 class="feature-title">UNICODE NATIVE</h3>
+        <p class="feature-desc-en">
+          Outputting native Safaitic Unicode (U+10A80–U+10A9C), preserving the linguistic integrity of the inscriptions with standard copyable digital text.
+        </p>
+        <p class="feature-desc-ar">
+          تصدير مخرجات نصوص رقمية أصيلة بمعيار اليونيكود الدولي (U+10A80–U+10A9C) تتيح التحديد والنسخ المباشر 100%.
+        </p>
+      </div>
+
+      <!-- Card 3: A-B-C Curriculum -->
+      <div class="feature-card">
+        <div class="feature-icon-circle slate">
+          <span>🗂️</span>
+        </div>
+        <h3 class="feature-title">A-B-C CURRICULUM</h3>
+        <p class="feature-desc-en">
+          Our training progresses from Clean (A) to Realistic (B) and finally Hard (C) difficulty, simulating weathered basalt and geological fractures.
+        </p>
+        <p class="feature-desc-ar">
+          منهج تدريب تدريجي يتدرج من المستوى الصافي A إلى المستوى الواقعي B ثم تضاريس وتآكلات حجر البازلت الصعبة C.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Model Specs Ribbon -->
+  <div class="specs-banner" id="specs-anchor">
+    <div class="specs-box">
+      <div class="spec-item">
+        <div class="spec-num">93.4%</div>
+        <div class="spec-label">دقة التمييز (Precision)</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-num">88.9%</div>
+        <div class="spec-label">نسبة الاستدعاء (Recall)</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-num">92.6%</div>
+        <div class="spec-label">الدقة العامة (mAP@50)</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-num">77.5%</div>
+        <div class="spec-label">المربعات الصارمة (mAP50-95)</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-num">18 ms</div>
+        <div class="spec-label">سرعة المعالجة اللحظية</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     SCREEN 2: RECOGNITION STUDIO (الفحص واستخراج النصوص)
+     Strictly ordered:
+     1. مكان لرفع الصور وعرضها
+     2. النص المستخرج بالخط الصفائي
+     3. الكلمات المستخرجة
+     4. الصوتيات
+     ══════════════════════════════════════════════════════════════ -->
+<div id="screen-studio" class="screen-view">
+
+  <!-- Top Studio Header -->
+  <header class="studio-header">
+    <div class="studio-title-box">
+      <button class="btn-back-welcome" onclick="showScreen('welcome')">
+        <span>➔</span>
+        <span>العودة للرئيسية (Back to Welcome)</span>
+      </button>
+      <span class="studio-logo">SAFAITIC RECOGNITION STUDIO</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:12px;">
+      <span style="font-size:13px; font-weight:700; color:var(--text-muted);">النموذج: Super Hybrid (mAP 92.6%)</span>
+    </div>
+  </header>
+
+  <main class="studio-container">
+
+    <!-- 1-Click Test Stones Quick Carousel -->
+    <section class="sample-stones-section">
+      <div class="sample-title">
+        <span>🏛️ نماذج صخور حقيقية موثقة أثرياً (انقر على أي صخرة للتجربة الفورية):</span>
+      </div>
+      <div class="stones-chip-row" id="stones-chips-container">
+        <div style="padding:6px; color:var(--text-muted); font-size:12px;">جاري تحميل الصخور...</div>
+      </div>
+    </section>
+
+    <!-- Studio Layout -->
+    <div class="studio-grid">
+
+      <!-- Left Column: 1. مكان لرفع الصور وعرضها -->
+      <div class="upload-display-card">
+        <div class="card-section-title">
+          <span>📷 رفع وفحص صورة النقش</span>
+          <span style="font-size:12px; color:var(--text-muted);">صورة قبل وبعد</span>
+        </div>
+
+        <!-- Dropzone -->
+        <div class="dropzone" id="dropzone-box" onclick="document.getElementById('file-input').click()">
+          <div class="dropzone-icon">📤</div>
+          <div class="dropzone-text">اسحب وأفلت صورة النقش هنا</div>
+          <div class="dropzone-hint">أو انقر لاختيار ملف من جهازك (.jpg, .png)</div>
+          <input type="file" id="file-input" accept="image/*" style="display:none;">
+        </div>
+
+        <!-- Image Display Area -->
+        <div class="image-viewport-box" id="viewport-box">
+          <img id="display-img" src="" alt="صورة النقش" style="display:none;">
+          <div id="viewport-placeholder" class="empty-state-text">
+            اختر صخرة من القائمة أعلاه أو ارفع صورة لعرضها هنا
+          </div>
+        </div>
+
+        <!-- View Controls (Before vs After) -->
+        <div class="view-toggle-pills">
+          <button class="btn-view-pill active" id="btn-view-after" onclick="switchImageView('after')">الصورة بعد الكشف (After)</button>
+          <button class="btn-view-pill" id="btn-view-before" onclick="switchImageView('before')">الصورة الأصلية (Before)</button>
+        </div>
+
+        <!-- Detection Direction Setting -->
+        <div class="controls-row">
+          <span style="font-size:13px; font-weight:800; color:var(--text-navy);">🧭 اتجاه القراءة:</span>
+          <div style="display:flex; gap:6px;">
+            <button class="btn-copy-action active" id="dir-rtl" onclick="setDirection('RTL')">يمين ⬅️ يسار (RTL)</button>
+            <button class="btn-copy-action" id="dir-ltr" onclick="setDirection('LTR')">يسار ➡️ يمين (LTR)</button>
+          </div>
+        </div>
+
+        <!-- Action Button -->
+        <button class="btn-detect-action" id="btn-run-detect" onclick="runDetection()">
+          <span>⚡ بدء استخراج النصوص والكلمات</span>
+        </button>
+      </div>
+
+      <!-- Right Column: Extracted Outputs strictly in requested order -->
+      <div class="outputs-column">
+
+        <!-- ══════════════════════════════════════════════════════════
+             1. النص المستخرج بالخط الصفائي (Native Safaitic Font Text)
+             ══════════════════════════════════════════════════════════ -->
+        <div class="output-block-card">
+          <div class="output-block-header">
+            <div class="output-block-title">
+              <span class="output-block-num">1</span>
+              <span>النص المستخرج بالخط الصفائي الأصلي (Native Safaitic Script)</span>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn-copy-action" onclick="toggleSafaiticFont()">𐪑 تبديل نمط الخط</button>
+              <button class="btn-copy-action" onclick="copyText('live-safaitic-box')">📋 نسخ الخط الصفائي</button>
+            </div>
+          </div>
+          <div class="safaitic-digital-box" id="live-safaitic-box" title="نص صفائي رقمي حقيقي - حدده بالماوس وانسخه مباشرة">
+            في انتظار فحص الصورة...
+          </div>
+        </div>
+
+        <!-- ══════════════════════════════════════════════════════════
+             2. الكلمات المستخرجة (Extracted Words & Translations)
+             ══════════════════════════════════════════════════════════ -->
+        <div class="output-block-card">
+          <div class="output-block-header">
+            <div class="output-block-title">
+              <span class="output-block-num">2</span>
+              <span>الكلمات المستخرجة والمعاني الأثرية (Extracted Words & Meanings)</span>
+            </div>
+            <button class="btn-copy-action" onclick="copyWords()">📋 نسخ تفاصيل الكلمات</button>
+          </div>
+          
+          <div class="words-cards-grid" id="words-cards-container">
+            <div class="empty-state-text" style="grid-column:1/-1;">
+              سيتم تفكيك وبناء الكلمات فور اكتمال الفحص.
+            </div>
+          </div>
+
+          <!-- Full Translation Banner -->
+          <div class="full-translation-banner" id="full-trans-banner" style="display:none;">
+            <span class="trans-title">📜 الترجمة الأثرية الكاملة للنقش:</span>
+            <span class="trans-content" id="full-trans-ar-text">—</span>
+          </div>
+        </div>
+
+        <!-- ══════════════════════════════════════════════════════════
+             3. الصوتيات (Phonetic Latin Transliteration)
+             ══════════════════════════════════════════════════════════ -->
+        <div class="output-block-card">
+          <div class="output-block-header">
+            <div class="output-block-title">
+              <span class="output-block-num">3</span>
+              <span>الصوتيات والنقحرة اللاتينية (Phonetic Transliteration)</span>
+            </div>
+            <button class="btn-copy-action" onclick="copyText('live-translit-box')">📋 نسخ الصوتيات</button>
+          </div>
+          <div class="translit-digital-box" id="live-translit-box" title="نص صوتي لاتيني">
+            —
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+<script>
+let currentScreen = 'welcome';
+let selectedFile = null;
+let selectedStone = null;
+let currentDirection = 'RTL';
+let isSquareFont = false;
+let currentImageView = 'after';
+let lastResult = null;
+let testStonesData = [];
+
+// Screen Navigation
+function showScreen(screenId) {
+  currentScreen = screenId;
+  document.getElementById('screen-welcome').classList.toggle('active', screenId === 'welcome');
+  document.getElementById('screen-studio').classList.toggle('active', screenId === 'studio');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function scrollToSpecs() {
+  const el = document.getElementById('specs-anchor');
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+
+// ──────────────────────────────────────────────────────────────
+// Load Benchmark Test Stones
+// ──────────────────────────────────────────────────────────────
+async function loadTestStones() {
+  const container = document.getElementById('stones-chips-container');
+  try {
+    const res = await fetch('/api/test-stones');
+    const data = await res.json();
+    testStonesData = data.stones || [];
+    
+    if (testStonesData.length === 0) {
+      container.innerHTML = '<span style="font-size:12px; color:var(--text-muted);">لم يتم العثور على صخور</span>';
+      return;
+    }
+
+    container.innerHTML = '';
+    testStonesData.forEach((stone, idx) => {
+      const chip = document.createElement('div');
+      chip.className = 'stone-chip' + (idx === 0 ? ' active' : '');
+      chip.innerHTML = `
+        <span>${stone.siglum || stone.filename}</span>
+        <span class="stone-chip-sub">${stone.direction} • ${stone.total_chars} حرف</span>
+      `;
+      chip.addEventListener('click', () => selectStone(stone, chip));
+      container.appendChild(chip);
+    });
+
+    if (testStonesData.length > 0) {
+      selectStone(testStonesData[0], container.children[0]);
+    }
+  } catch (err) {
+    console.error('Error loading test stones:', err);
+  }
+}
+
+function selectStone(stone, chipEl) {
+  selectedStone = stone;
+  selectedFile = null;
+  document.querySelectorAll('.stone-chip').forEach(c => c.classList.remove('active'));
+  if (chipEl) chipEl.classList.add('active');
+
+  setDirection(stone.direction || 'RTL');
+
+  // Preview initial raw image
+  const img = document.getElementById('display-img');
+  const placeholder = document.getElementById('viewport-placeholder');
+  img.src = '/image/' + stone.filename;
+  img.style.display = 'block';
+  placeholder.style.display = 'none';
+
+  // Auto trigger detection
+  runDetection();
+}
+
+// ──────────────────────────────────────────────────────────────
+// Upload Handling
+// ──────────────────────────────────────────────────────────────
+const fileInput = document.getElementById('file-input');
+const dropzoneBox = document.getElementById('dropzone-box');
+
+fileInput.addEventListener('change', (e) => {
+  if (e.target.files && e.target.files[0]) {
+    handleCustomFile(e.target.files[0]);
+  }
+});
+
+dropzoneBox.addEventListener('dragover', (e) => {
+  e.preventDefault();
+  dropzoneBox.style.borderColor = 'var(--btn-navy)';
+});
+
+dropzoneBox.addEventListener('dragleave', () => {
+  dropzoneBox.style.borderColor = 'var(--border-stone)';
+});
+
+dropzoneBox.addEventListener('drop', (e) => {
+  e.preventDefault();
+  dropzoneBox.style.borderColor = 'var(--border-stone)';
+  if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+    handleCustomFile(e.dataTransfer.files[0]);
+  }
+});
+
+function handleCustomFile(file) {
+  selectedFile = file;
+  selectedStone = null;
+  document.querySelectorAll('.stone-chip').forEach(c => c.classList.remove('active'));
+
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const img = document.getElementById('display-img');
+    img.src = e.target.result;
+    img.style.display = 'block';
+    document.getElementById('viewport-placeholder').style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+
+// Direction toggle
+function setDirection(dir) {
+  currentDirection = dir;
+  document.getElementById('dir-rtl').classList.toggle('active', dir === 'RTL');
+  document.getElementById('dir-ltr').classList.toggle('active', dir === 'LTR');
+}
+
+// ──────────────────────────────────────────────────────────────
+// Run Detection & Extraction
+// ──────────────────────────────────────────────────────────────
+async function runDetection() {
+  const btn = document.getElementById('btn-run-detect');
+  const originalText = btn.innerHTML;
+  btn.innerHTML = '<span>⏳ جاري الفحص واستخراج النصوص...</span>';
+  btn.disabled = true;
+
+  try {
+    let res;
+    if (selectedFile) {
+      const formData = new FormData();
+      formData.append('file', selectedFile);
+      formData.append('image', selectedFile);
+      formData.append('direction', currentDirection);
+      formData.append('conf', '0.25');
+      res = await fetch('/api/ocr-test', { method: 'POST', body: formData });
+    } else if (selectedStone) {
+      res = await fetch('/api/ocr-test', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          sample_filename: selectedStone.filename,
+          sample: selectedStone.filename,
+          direction: currentDirection,
+          conf: 0.25,
+          ground_truth: selectedStone.ground_truth || ''
+        })
+      });
+    } else {
+      alert('يرجى اختيار صخرة أو رفع صورة أولاً!');
+      btn.innerHTML = originalText;
+      btn.disabled = false;
+      return;
+    }
+
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      throw new Error(errData.error || ('HTTP ' + res.status));
+    }
+    const data = await res.json();
+    lastResult = data;
+    displayResults(data);
+  } catch (err) {
+    console.error('Detection error:', err);
+    alert('حدث خطأ أثناء فحص الصورة!');
+  } finally {
+    btn.innerHTML = originalText;
+    btn.disabled = false;
+  }
+}
+
+// ──────────────────────────────────────────────────────────────
+// Display Results in the 3 Strictly Ordered Blocks
+// ──────────────────────────────────────────────────────────────
+function displayResults(data) {
+  const formed = data.formed_words || [];
+
+  // 1. النص المستخرج بالخط الصفائي (Native Safaitic Script)
+  const safaiticWords = formed.map(w => w.unicode).join('   ');
+  document.getElementById('live-safaitic-box').textContent = safaiticWords || data.text_unicode || '—';
+
+  // 2. الكلمات المستخرجة (Extracted Words)
+  renderWordsCards(formed);
+
+  const transBanner = document.getElementById('full-trans-banner');
+  const transText = document.getElementById('full-trans-ar-text');
+  if (data.full_translation_ar) {
+    transBanner.style.display = 'flex';
+    transText.textContent = data.full_translation_ar;
+  } else {
+    transBanner.style.display = 'none';
+  }
+
+  // 3. الصوتيات (Phonetic Transliteration)
+  const translitWords = formed.map(w => w.translit).join('   ');
+  document.getElementById('live-translit-box').textContent = translitWords || data.text_translit || '—';
+
+  // Update Image (Before vs After)
+  updateImageDisplay(data);
+}
+
+function renderWordsCards(words) {
+  const container = document.getElementById('words-cards-container');
+  container.innerHTML = '';
+
+  if (!words || words.length === 0) {
+    container.innerHTML = '<div class="empty-state-text" style="grid-column:1/-1;">لم يتم استخراج كلمات من هذا النقش</div>';
+    return;
+  }
+
+  words.forEach(w => {
+    const card = document.createElement('div');
+    card.className = 'word-unit-card';
+    card.innerHTML = `
+      <div class="word-glyph-text" title="الكلمة بالخط الصفائي الأصلي">${w.unicode}</div>
+      <div class="word-arabic-text" title="المعادل العربي">${w.arabic}</div>
+      <div class="word-meaning-text" title="المعنى الأثري">${w.translation}</div>
+      <div class="word-tag-badge">${w.tag}</div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function updateImageDisplay(data) {
+  const img = document.getElementById('display-img');
+  if (currentImageView === 'after' && data.image_b64) {
+    img.src = 'data:image/jpeg;base64,' + data.image_b64;
+  } else if (data.orig_image_b64) {
+    img.src = 'data:image/jpeg;base64,' + data.orig_image_b64;
+  }
+}
+
+function switchImageView(mode) {
+  currentImageView = mode;
+  document.getElementById('btn-view-after').classList.toggle('active', mode === 'after');
+  document.getElementById('btn-view-before').classList.toggle('active', mode === 'before');
+  if (lastResult) {
+    updateImageDisplay(lastResult);
+  }
+}
+
+function toggleSafaiticFont() {
+  isSquareFont = !isSquareFont;
+  const box = document.getElementById('live-safaitic-box');
+  box.classList.toggle('square', isSquareFont);
+}
+
+function copyText(id) {
+  const el = document.getElementById(id);
+  const txt = el ? el.textContent.trim() : '';
+  if (txt && txt !== '—' && !txt.includes('في انتظار')) {
+    navigator.clipboard.writeText(txt);
+    alert('تم النسخ إلى الحافظة بنجاح!');
+  }
+}
+
+function copyWords() {
+  if (!lastResult || !lastResult.formed_words) return;
+  const summary = lastResult.formed_words.map(w => `${w.arabic} (${w.unicode}) -> ${w.translation} [${w.tag}]`).join('\n');
+  navigator.clipboard.writeText(summary);
+  alert('تم نسخ تفاصيل الكلمات بنجاح!');
+}
+
+// Initialize on Load
+window.addEventListener('DOMContentLoaded', () => {
+  loadTestStones();
+});
+</script>
+
+</body>
+</html>

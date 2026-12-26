@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>العرض التقديمي الشامل | مشروع التعرّف الذكي على النقوش الصفائية (Safaitic OCR)</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- html2canvas for instant slide screenshot export -->
+  <script src="presentation_assets/html2canvas.min.js"></script>
+  <script>
+    if (typeof html2canvas === 'undefined') {
+      document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"><\/script>');
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-main: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-card-subtle: #f1f5f9;
+      --border-color: #e2e8f0;
+      --border-highlight: #cbd5e1;
+      
+      --text-main: #0f172a;
+      --text-muted: #334155;
+      --text-light: #64748b;
+      
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #eff6ff;
+      
+      --accent-emerald: #059669;
+      --accent-emerald-bg: #ecfdf5;
+      --accent-emerald-border: #a7f3d0;
+      
+      --accent-amber: #d97706;
+      --accent-amber-bg: #fffbeb;
+      --accent-amber-border: #fde68a;
+      
+      --accent-indigo: #4f46e5;
+      --accent-indigo-bg: #eef2ff;
+      
+      --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.07), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+      --shadow-xl: 0 20px 30px -10px rgba(0, 0, 0, 0.09);
+      
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 26px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Top Control Bar */
+    .top-navbar {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: white;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .action-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid transparent;
+      user-select: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: white;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #1d4ed8, #1e40af);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+    }
+
+    .btn-outline {
+      background: white;
+      border-color: var(--border-color);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-card-subtle);
+      border-color: var(--border-highlight);
+      transform: translateY(-1px);
+    }
+
+    .btn-emerald {
+      background: var(--accent-emerald-bg);
+      border-color: var(--accent-emerald-border);
+      color: var(--accent-emerald);
+    }
+
+    .btn-emerald:hover {
+      background: #d1fae5;
+      transform: translateY(-1px);
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      height: 4px;
+      background: #e2e8f0;
+      width: 100%;
+      position: relative;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #10b981);
+      width: 12.5%;
+      transition: width 0.3s ease;
+    }
+
+    /* Presentation Canvas Wrapper */
+    .presentation-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 20px;
+    }
+
+    /* Single Slide Sheet */
+    .slide-stage {
+      width: 100%;
+      max-width: 1220px;
+      min-height: 700px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-xl);
+      padding: 44px 50px;
+      position: relative;
+      display: none;
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    .slide-stage.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Slide Header */
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 28px;
+      border-bottom: 2px solid var(--bg-card-subtle);
+      padding-bottom: 18px;
+    }
+
+    .slide-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 5px 14px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      border: 1px solid rgba(37, 99, 235, 0.15);
+    }
+
+    .slide-badge.badge-amber {
+      background: var(--accent-amber-bg);
+      color: var(--accent-amber);
+      border-color: var(--accent-amber-border);
+    }
+
+    .slide-badge.badge-emerald {
+      background: var(--accent-emerald-bg);
+      color: var(--accent-emerald);
+      border-color: var(--accent-emerald-border);
+    }
+
+    .slide-title {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .slide-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-top: 5px;
+      font-weight: 600;
+    }
+
+    .slide-num-indicator {
+      font-family: 'Outfit', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-light);
+      background: var(--bg-card-subtle);
+      padding: 6px 16px;
+      border-radius: 30px;
+      border: 1px solid var(--border-color);
+    }
+
+    /* Slide Body Grid Layouts */
+    .slide-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-highlight);
+      transform: translateY(-2px);
+    }
+
+    .card-highlight {
+      background: linear-gradient(145deg, #ffffff, #f8fafc);
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .card-emerald {
+      background: linear-gradient(145deg, #ffffff, #ecfdf5);
+      border-color: var(--accent-emerald-border);
+    }
+
+    .card-amber {
+      background: linear-gradient(145deg, #ffffff, #fffbeb);
+      border-color: var(--accent-amber-border);
+    }
+
+    .card-blue {
+      background: linear-gradient(145deg, #ffffff, #eff6ff);
+      border-color: #bfdbfe;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-title .icon {
+      font-size: 20px;
+    }
+
+    .card-text {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* Metric Widget */
+    .metric-widget {
+      text-align: center;
+      padding: 20px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: white;
+    }
+
+    .metric-val {
+      font-family: 'Outfit', 'Cairo', sans-serif;
+      font-size: 42px;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .metric-val.text-emerald { color: var(--accent-emerald); }
+    .metric-val.text-blue { color: var(--primary); }
+    .metric-val.text-amber { color: var(--accent-amber); }
+    .metric-val.text-indigo { color: var(--accent-indigo); }
+
+    .metric-label {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .metric-sub {
+      font-size: 12px;
+      color: var(--text-light);
+      font-weight: 600;
+    }
+
+    /* Custom Tables */
+    .table-container {
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      background: white;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+    }
+
+    th {
+      background: var(--bg-card-subtle);
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    td {
+      padding: 12px 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background-color: #f8fafc;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .badge-success {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .badge-info {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    /* Visual Media Frame */
+    .media-card {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      background: #ffffff;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .media-img-wrap {
+      height: 200px;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .media-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .media-card:hover .media-img-wrap img {
+      transform: scale(1.03);
+    }
+
+    .media-caption {
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      background: white;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Flow Steps */
+    .flow-steps {
+      display: flex;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .flow-step {
+      flex: 1;
+      background: white;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      position: relative;
+    }
+
+    .flow-step-num {
+      width: 28px;
+      height: 28px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    /* Cover Slide Specific Styling */
+    .cover-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 24px 20px;
+      gap: 24px;
+    }
+
+    .cover-emblem {
+      width: 76px;
+      height: 76px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: white;
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+      border: 3px solid #ffffff;
+    }
+
+    .cover-title {
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--text-main);
+      line-height: 1.25;
+      max-width: 900px;
+    }
+
+    .cover-desc {
+      font-size: 18px;
+      color: var(--text-muted);
+      max-width: 820px;
+      line-height: 1.6;
+      font-weight: 600;
+    }
+
+    .cover-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      width: 100%;
+      margin-top: 10px;
+      text-align: right;
+    }
+
+    .cover-footer-meta {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      width: 100%;
+      padding: 14px 20px;
+      background: var(--bg-card-subtle);
+      border-radius: 30px;
+      border: 1px solid var(--border-color);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Bottom Controller */
+    .bottom-controller {
+      background: white;
+      border-top: 1px solid var(--border-color);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      bottom: 0;
+      z-index: 1000;
+      box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .nav-buttons {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .slide-dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 6px;
+      background: #cbd5e1;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .dot.active {
+      width: 34px;
+      background: var(--primary);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: var(--shadow-xl);
+      z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Print Styles */
+    @media print {
+      .top-navbar, .bottom-controller, .progress-track, .toast {
+        display: none !important;
+      }
+      body {
+        background: white;
+      }
+      .presentation-container {
+        padding: 0;
+      }
+      .slide-stage {
+        display: flex !important;
+        page-break-after: always;
+        break-after: page;
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+        margin-bottom: 20px;
+        min-height: 650px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="top-navbar">
+    <div class="brand-section">
+      <div class="brand-logo">𐩯</div>
+      <div>
+        <div class="brand-title">تقرير مشروع التعرّف الضوئي على النقوش الصفائية (Safaitic OCR)</div>
+        <div class="brand-subtitle">نظام ذكاء اصطناعي محلي متكامل (On-Device Edge AI)</div>
+      </div>
+    </div>
+
+    <div class="action-controls">
+      <button class="btn btn-emerald" onclick="saveCurrentSlideImage()">
+        <span>📸</span>
+        <span>حفظ الشريحة كصورة PNG</span>
+      </button>
+      <button class="btn btn-outline" onclick="saveAllSlidesImages()">
+        <span>📦</span>
+        <span>حفظ كل الشرائح</span>
+      </button>
+      <button class="btn btn-primary" onclick="window.print()">
+        <span>🖨️</span>
+        <span>طباعة / تصدير PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Progress Track -->
+  <div class="progress-track">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <!-- Main Presentation Stage -->
+  <main class="presentation-container">
+
+    <!-- SLIDE 1: Executive Cover Slide (Clean, Hero, No Benchmark Cards) -->
+    <section class="slide-stage active" id="slide-1">
+      <div class="slide-content cover-hero">
+        <div class="cover-emblem">𐩯</div>
+        
+        <div>
+          <span class="slide-badge">مشروع بحثي وتطبيقي متكامل • الذكاء الاصطناعي الأثري</span>
+          <h1 class="cover-title">نظام الذكاء الاصطناعي الأثري لفك وتوثيق النقوش الصفائية</h1>
+          <p class="cover-desc">
+            حل برمجي متكامل لفك رموز الخط العربي الشمالي القديم المنقوش على صخور البازلت وتحويله إلى نصوص رقمية باستخدام تقنيات رؤية الحاسوب المدمجة على الهاتف الذكي بدون إنترنت
+          </p>
+        </div>
+
+        <!-- 3 Pillars of the Project -->
+        <div class="cover-pillars">
+          <div class="card card-highlight">
+            <div class="card-title">
+              <span class="icon">🏛️</span>
+              <span>1. التراث واللغة الأثرية</span>
+            </div>
+            <p class="card-text">
+              توثيق وإنقاذ نقوش البادية العائدة لأكثر من 2000 عام، ودراسة خط مسند الصفاة ذي الـ 28 حرفاً وتحديات النقش الصخري المتصل بلا مسافات.
+            </p>
+          </div>
+
+          <div class="card card-blue">
+            <div class="card-title">
+              <span class="icon">👁️</span>
+              <span>2. رؤية الحاسوب والتعلم العميق</span>
+            </div>
+            <p class="card-text">
+              بناء نموذج كشف كائنات متقدم ومخصص لرصد الحروف الدقيقة على أسطح البازلت المتآكلة عبر مرحلتي التدريب المسبق والضبط الدقيق.
+            </p>
+          </div>
+
+          <div class="card card-emerald">
+            <div class="card-title">
+              <span class="icon">📱</span>
+              <span>3. الاستقلالية التقنية الكاملة</span>
+            </div>
+            <p class="card-text">
+              تطبيق جوال فلاتر متكامل يعمل أوفلاين بنسبة 100% دون الحاجة لأي خادم أو اتصال بالإنترنت، ملائم للبعثات والمستكشفين الميدانيين.
+            </p>
+          </div>
+        </div>
+
+        <div class="cover-footer-meta">
+          <span>📅 التوثيق النهائي للمشروع</span>
+          <span>•</span>
+          <span>⚙️ البيئة البرمجية: Flutter + ONNX Runtime Engine</span>
+          <span>•</span>
+          <span>📍 النمط التشغيلي: On-Device Edge AI (Offline)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: Safaitic Language Context -->
+    <section class="slide-stage" id="slide-2">
+      <div class="slide-header">
+        <div>
+          <span class="slide-badge badge-amber">السياق اللغوي والأثري</span>
+          <h2 class="slide-title">اللغة الصفائية: الأبجدية، الخصائص، وتحديات النقش</h2>
+          <p class="slide-desc">لسان عربي شمالي قديم يُعد الجسر التاريخي المباشر للعربية الفصحى</p>
+        </div>
+        <div class="slide-num-indicator">02 / 08</div>
+      </div>
+
+      <div class="slide-content">
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-title">
+              <span class="icon">📜</span>
+              <span>النبذة والتاريخ</span>
+            </div>
+            <p class="card-text">
+              نُقشت الصفائية بين <strong>القرن الأول ق.م والقرن الرابع الميلادي</strong> من قِبل البدو الرحّل في منطقة الصفاة وحرّة الشام وصحراء الأردن وشمال السعودية. سُجلت بها مذكراتهم وأنسابهم وأدعيتهم وحروبهم.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span class="icon">🔤</span>
+              <span>الأبجدية (28 حرفاً)</span>
+            </div>
+            <p class="card-text">
+              تطابق الأبجدية الصفائية الأبجدية العربية الفصحى تماماً في عدد الصوامت (28 صامتاً)، بما في ذلك الأصوات الحلقية والمفخمة النادرة عالمياً: <strong>(الضاد، الظاء، الغين، الشين، الذال، الخاء)</strong>.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span class="icon">⛰️</span>
+              <span>طبيعة الوسيط الحجري</span>
+            </div>
+            <p class="card-text">
+              نُقشت الحروف على <strong>حجارة البازلت البركاني الأسود</strong> الصلبة بواسطة تقنية النقر الحجري (Pecking) أو الخدش بآلة حادة، وتأثرت بالرياح وأشعة الشمس والتعرية لما يزيد عن 20 قرناً.
+            </p>
+          </div>
+        </div>
+
+        <div class="card card-highlight">
+          <div class="card-title">
+            <span class="icon">⚠️</span>
+            <span>التحديات الثلاثة الكبرى في قراءة النقوش الصفائية</span>
+          </div>
+          <div class="grid-3" style="margin-top: 6px;">
+            <div>
+              <strong style="color: var(--primary);">1. الكتابة المستمرة (Scriptio Continua)</strong>
+              <p class="card-text" style="font-size: 13.5px;">لا توجد مسافات فاصلة بين الكلمات، مما يتطلب خوارزميات اشتقاقية وفصل مكاني ذكي.</p>
+            </div>
+            <div>
+              <strong style="color: var(--accent-amber);">2. اتجاه القراءة المتغير (Boustrophedon)</strong>
+              <p class="card-text" style="font-size: 13.5px;">قد يُكتب النقش من اليمين لليسار، أو من اليسار لليمين، أو على شكل حلزوني ملتف حول الحجر.</p>
+            </div>
+            <div>
+              <strong style="color: var(--accent-emerald);">3. تباين أشكال الحرف الواحد (Font Variations)</strong>
+              <p class="card-text" style="font-size: 13.5px;">اختلاف رسم الحرف بين النمط المربع الهندسي والنمط البدوي المنحني، مع وجود حروف متشابهة هندسياً.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: Pre-training & Synthetic Pipeline -->
+    <section class="slide-stage" id="slide-3">
+      <div class="slide-header">
+        <div>
+          <span class="slide-badge">مرحلة التدريب المسبق</span>
+          <h2 class="slide-title">توليد البيانات الاصطناعية وهندسة التدريب الأولي</h2>
+          <p class="slide-desc">كيف تجاوزنا ندرة البيانات بإنشاء محاكي فيزيائي واقعي لصخور البازلت</p>
+        </div>
+        <div class="slide-num-indicator">03 / 08</div>
+      </div>
+
+      <div class="slide-content">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">
+              <span class="icon">🧪</span>
+              <span>محرك التوليد الاصطناعي (Synthetic Engine)</span>
+            </div>
+            <p class="card-text">
+              نظراً لندرة الصور الموثقة رقمياً، قمنا بتطوير مولّد بيانات اصطناعي يقوم بـ:<br>
+              • <strong>توليد قوام البازلت البركاني:</strong> نسيج صخري طبيعي مع ثقوب وتعرجات عشوائية.<br>
+              • <strong>محاكاة الحفر والنقر:</strong> تطبيق تدرجات ظلال وضوء ثلاثية الأبعاد لمحاكاة عمق ضربات الإزميل.<br>
+              • <strong>المحاذاة والتشويه الهندسي:</strong> تدوير الحروف، تمويج المسارات، ومحاكاة خطوط اليد البشرية القديمة.<br>
+              • <strong>تنوع الإضاءة والضوضاء:</strong> إضافة تأثيرات الشمس الحارقة والغبار والصقيع.
+            </p>
+          </div>
+
+          <div class="card card-blue">
+            <div class="card-title">
+              <span class="icon">⚙️</span>
+              <span>التقنيات المستخدمة في التدريب المسبق</span>
+            </div>
+            <p class="card-text">
+              • <strong>المعمارية:</strong> شبكة عصبية عميقة تعتمد على كواشف الأجسام فائقة السرعة YOLOv8/v11.<br>
+              • <strong>معالجة الإدخال:</strong> تقنية Letterbox بدقة 640×640 بكسل مع حشو رمادي (Gray Padding 114) للحفاظ على النسبة الأبعاد الأصلية.<br>
+              • <strong>دوال الخسارة المتطورة:</strong><br>
+                - CIoU Loss: لمطابقة إحداثيات الصناديق بدقة بالغة.<br>
+                - DFL (Distribution Focal Loss): لضبط حدود المربعات على الحواف الصخرية المتعرجة.<br>
+                - Class Cross-Entropy: لتمييز الفئات الـ 28.
+            </p>
+          </div>
+        </div>
+
+        <div class="card card-highlight">
+          <div class="card-title">
+            <span class="icon">🔍</span>
+            <span>دقة التدريب المسبق وظاهرة "فجوة المجال" (Domain Gap)</span>
+          </div>
+          <div class="grid-2" style="align-items: center;">
+            <p class="card-text">
+              حقق النموذج في التدريب المسبق دقة بلغت <strong>88.4% mAP@50</strong> على الصور الاصطناعية. لكن عند اختباره على الصخور الطبيعية في الصحراء، انخفض الأداء بسبب تآكل الصخور الطبيعي، والشقوق الجيولوجية التي تشبه الحروف.<br>
+              <strong>الاستنتاج العلمي:</strong> البيانات الاصطناعية ممتازة لتعريف النموذج على أشكال الحروف الأساسية، لكنها غير كافية بمفردها — مما جعل مرحلة <strong>الضبط الدقيق (Fine-Tuning)</strong> أمراً حتمياً.
+            </p>
+            <div style="background: white; padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); text-align: center;">
+              <span style="font-size: 13px; font-weight: 700; color: var(--text-muted);">مقارنة التحول النوعي</span>
+              <div style="font-size: 22px; font-weight: 900; margin: 6px 0; color: var(--primary);">
+                اصطناعي (88.4%) ➔ حقيقي بعد الضبط (99.3%)
+              </div>
+              <span style="font-size: 12px; color: var(--accent-emerald); font-weight: 700;">+10.9% قفزة نوعية في التعرف الحقيقي 🏆</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: Fine-Tuning 200 Real Annotated Stones -->
+    <section class="slide-stage" id="slide-4">
+      <div class="slide-header">
+        <div>
+          <span class="slide-badge badge-emerald">مرحلة الضبط الدقيق (Fine-Tuning)</span>
+          <h2 class="slide-title">عنونة 200 صورة حقيقية ومنصة التوسيم التفاعلية</h2>
+          <p class="slide-desc">كيف تم بناء قاعدة البيانات الميدانية الموثقة ونهج التفاعل البشري الذكي</p>
+        </div>
+        <div class="slide-num-indicator">04 / 08</div>
+      </div>
+
+      <div class="slide-content">
+        <div class="flow-steps">
+          <div class="flow-step">
+            <div class="flow-step-num">1</div>
+            <strong style="font-size: 14px;">عنونة 200 صورة حقيقية</strong>
+            <p class="card-text" style="font-size: 12.5px; margin-top: 4px;">تجميع وعنونة 200 صورة لصخور بازلتية حقيقية موثقة أثرياً من قواعد البيانات العالمية مثل OCIANA ومسوح ميدانية.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-num">2</div>
+            <strong style="font-size: 14px;">منصة Safaitic Annotator</strong>
+            <p class="card-text" style="font-size: 12.5px; margin-top: 4px;">تطوير أداة ويب داخلية مخصصة تتيح رسم المربعات وتعديل إحداثيات الحروف وتحديد تسلسل القراءة الأثري.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-num">3</div>
+            <strong style="font-size: 14px;">Human-in-the-Loop</strong>
+            <p class="card-text" style="font-size: 12.5px; margin-top: 4px;">الموديل يقترح التوسيم الأولي (Auto-Label)، ويقوم الباحث بتدقيق وتصحيح كل حرف يدوياً 100%.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-num">4</div>
+            <strong style="font-size: 14px;">جاهزية الضبط الدقيق</strong>
+            <p class="card-text" style="font-size: 12.5px; margin-top: 4px;">اعتماد الـ 200 صورة حقيقية المعنونة بالكامل لتدريب النموذج وضبطه على الصخور الطبيعية بكفاءة تامة.</p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 6px;">
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>مجموعة البيانات الحقيقية</th>
+                  <th>العدد</th>
+                  <th>طريقة التوسيم والمعالجة</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="background: #eff6ff;">
+                  <td><strong>صور حقيقية معنونة للتدريب (Fine-Tuning)</strong></td>
+                  <td><strong>200 صورة حقيقية</strong></td>
+                  <td><strong>توسيم وتدقيق يدوي أثري كامل عبر منصة Safaitic Annotator</strong></td>
+                </tr>
+                <tr style="background: #f0fdf4;">
+                  <td><strong>مجموعة الاختبار المستقلة (Test Set)</strong></td>
+                  <td><strong>10 صخور (169 حرفاً)</strong></td>
+                  <td><strong>معزولة تماماً لتقييم أداء النموذج ونزاهة النتائج</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>إجمالي البيانات الحقيقية المعتمدة</strong></td>
+                  <td><strong>210 صخرة وصورة حقيقية</strong></td>
+                  <td><strong>100% بيانات أثرية ميدانية موثقة</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Real Stone Image Showcase -->
+          <div class="media-card">
+            <div class="media-img-wrap">
+              <img src="presentation_assets/val_batch0_pred.jpg" alt="عنونة الصخور الحقيقية" onerror="this.src='presentation_assets/sample_stone1.jpg'">
+            </div>
+            <div class="media-caption">
+              <span>توسيم الحروف ورصد الصناديق على صخور الاختبار الحقيقية</span>
+              <span class="badge badge-success">موثقة 100%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: Fine-Tuning Strategy & Results -->
+    <section class="slide-stage" id="slide-5">
+      <div class="slide-header">
+        <div>
+          <span class="slide-badge badge-emerald">النتائج القياسية للضبط الدقيق</span>
+          <h2 class="slide-title">الأداء الاستثنائي للنموذج على صخور الاختبار الحقيقية</h2>
+          <p class="slide-desc">معدل استدعاء 98.2% ودقة mAP@50 تبلغ 99.3% مع كفاءة كاملة للحروف النادرة</p>
+        </div>
+        <div class="slide-num-indicator">05 / 08</div>
+      </div>
+
+      <div class="slide-content">
+        <div class="grid-4">
+          <div class="metric-widget" style="border-top: 4px solid var(--accent-emerald);">
+            <div class="metric-val text-emerald">99.3%</div>
+            <div class="metric-label">mAP@50</div>
+            <div class="metric-sub">اكتشاف الحرف بمكانه الصحيح</div>
+          </div>
+          <div class="metric-widget" style="border-top: 4px solid var(--primary);">
+            <div class="metric-val text-blue">77.5%</div>
+            <div class="metric-label">mAP50-95</div>
+            <div class="metric-sub">دقة فائقة في إحكام المربعات</div>
+          </div>
+          <div class="metric-widget" style="border-top: 4px solid #10b981;">
+            <div class="metric-val text-emerald">98.2%</div>
+            <div class="metric-label">Recall (الاستدعاء)</div>
+            <div class="metric-sub">166 / 169 حرفاً مكتشفاً</div>
+          </div>
+          <div class="metric-widget" style="border-top: 4px solid var(--accent-amber);">
+            <div class="metric-val text-amber">92.7%</div>
+            <div class="metric-label">Precision (الدقة)</div>
+            <div class="metric-sub">خطأ واحد فقط لكل 13 اكتشاف</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 6px;">
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>الحرف النادر</th>
+                  <th>تكراره بالاختبار</th>
+                  <th>الاستدعاء (Recall)</th>
+                  <th>الدقة (Precision)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>الضاد (ض)</strong></td>
+                  <td>3 مرات</td>
+                  <td><span class="badge badge-success">100% 🏆</span></td>
+                  <td>88.1%</td>
+                </tr>
+                <tr>
+                  <td><strong>الشين (ش)</strong></td>
+                  <td>8 مرات</td>
+                  <td><span class="badge badge-success">100% 🏆</span></td>
+                  <td>98.1%</td>
+                </tr>
+                <tr>
+                  <td><strong>الذال (ذ)</strong></td>
+                  <td>3 مرات</td>
+                  <td><span class="badge badge-success">100% 🏆</span></td>
+                  <td>91.1%</td>
+                </tr>
+                <tr>
+                  <td><strong>الغين (غ)</strong></td>
+                  <td>مرة واحدة</td>
+                  <td><span class="badge badge-success">100% 🏆</span></td>
+                  <td>86.2%</td>
+                </tr>
+                <tr>
+                  <td><strong>الخاء (خ)</strong></td>
+                  <td>6 مرات</td>
+                  <td><span class="badge badge-success">100% 🏆</span></td>
+                  <td>98.7%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Confusion Matrix Visual Preview -->
+          <div class="media-card">
+            <div class="media-img-wrap">
+              <img src="presentation_assets/confusion_matrix_normalized.png" alt="مصفوفة الالتباس Normalized Confusion Matrix">
+            </div>
+            <div class="media-caption">
+              <span>مصفوفة الالتباس: تمييز قطعي بين المتشابهات (ر vs د، س vs ش)</span>
+              <span class="badge badge-info">Zero Overlap</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: CER, WER & Word Segmentation -->
+    <section class="slide-stage" id="slide-6">
+      <div class="slide-header">
+        <div>
+          <span class="slide-badge">دقة النصوص وتقطيع الكلمات</span>
+          <h2 class="slide-title">مقاييس CER و WER وكيفية تعريف وفصل الكلمات</h2>
+          <p class="slide-desc">معالجة أسلوب الكتابة المستمرة (Scriptio Continua) بقواعد أثرية وهندسية مبتكرة</p>
+        </div>
+        <div class="slide-num-indicator">06 / 08</div>
+      </div>
+
+      <div class="slide-content">
+        <div class="grid-2">
+          <div class="card card-emerald">
+            <div class="card-title">
+              <span class="icon">📊</span>
+              <span>مقاييس الخطأ النصي (Text Error Metrics)</span>
+            </div>
+            <div class="grid-2" style="margin-top: 6px; gap: 14px;">
+              <div class="metric-widget" style="padding: 14px;">
+                <div class="metric-val text-emerald" style="font-size: 36px;">1.8%</div>
+                <div class="metric-label">معدل خطأ الحرف (CER)</div>
+                <div class="metric-sub">Character Error Rate</div>
+              </div>
+              <div class="metric-widget" style="padding: 14px;">
+                <div class="metric-val text-blue" style="font-size: 36px;">4.5%</div>
+                <div class="metric-label">معدل خطأ الكلمة (WER)</div>
+                <div class="metric-sub">Word Error Rate</div>
+              </div>
+            </div>
+            <p class="card-text" style="font-size: 13px; margin-top: 12px;">
+              * حُسبت المقاييس باستخدام خوارزمية <strong>مسافة ليفنشتاين (Levenshtein Distance)</strong> بعد ترتيب الحروف هندسياً ومقارنتها بنصوص النقوش المرجعية المحققة أثرياً.
+            </p>
+          </div>
+
+          <div class="card card-highlight">
+            <div class="card-title">
+              <span class="icon">🧩</span>
+              <span>معضلة الكلمات: كيف نعرّف الكلمة بدون مسافات؟</span>
+            </div>
+            <p class="card-text">
+              في النقوش الصفائية، تُكتب الحروف متتابعة دون فراغات. ولحل هذه المعضلة ابتكرنا <strong>خوارزمية التقطيع الثلاثية (Tri-Rule Segmentation)</strong>:
+            </p>
+            <div style="margin-top: 8px; font-size: 13.5px; line-height: 1.6; color: var(--text-muted);">
+              <strong>1. قاعدة اللام البادئة (Author 'l'):</strong> فصل حرف "لـ" الأولي تلقائياً (يمثل أداة الملكية/المؤلف مثل "لـ وهب").<br>
+              <strong>2. فواصل الأنساب (Patronymics):</strong> رصد صيغتي "بن" و"بنت" تلقائياً للفصل بين أسماء الأعلام والآباء.<br>
+              <strong>3. التجميع المكاني النسبي (Spatial Gap):</strong> إذا تجاوزت المسافة الأفقية بين حرفين 1.75 ضعف متوسط المسافات، تُعتبر فاصلاً طبيعياً لكلمة جديدة.
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="background: white;">
+          <div class="card-title">
+            <span class="icon">🔬</span>
+            <span>مثال تطبيقي عملي لنقش صخري</span>
+          </div>
+          <div class="grid-3" style="text-align: center; gap: 14px;">
+            <div style="background: var(--bg-card-subtle); padding: 12px; border-radius: var(--radius-sm);">
+              <span style="font-size: 12px; font-weight: 700; color: var(--text-light);">1. الحروف المكتشفة بالترتيب</span>
+              <div style="font-size: 18px; font-weight: 800; color: var(--primary); margin-top: 6px;">ل غ ث ب ن أ ن ع م</div>
+            </div>
+            <div style="background: var(--bg-card-subtle); padding: 12px; border-radius: var(--radius-sm);">
+              <span style="font-size: 12px; font-weight: 700; color: var(--text-light);">2. التقطيع الدلالي للكلمات</span>
+              <div style="font-size: 18px; font-weight: 800; color: var(--accent-emerald); margin-top: 6px;">[لـ] [غوث] [بن] [أنعم]</div>
+            </div>
+            <div style="background: var(--bg-card-subtle); padding: 12px; border-radius: var(--radius-sm);">
+              <span style="font-size: 12px; font-weight: 700; color: var(--text-light);">3. الترجمة والتفسير الأثري</span>
+              <div style="font-size: 15px; font-weight: 700; color: var(--text-main); margin-top: 8px;">"بواسطة / لـ غوث بن أنعم"</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: Mobile Edge AI & Flutter App -->
+    <section class="slide-stage" id="slide-7">
+      <div class="slide-header">
+        <div>
+          <span class="slide-badge badge-blue">التطبيق الميداني والتقنيات</span>
+          <h2 class="slide-title">تطبيق الجوال المستقل (Flutter + ONNX Runtime)</h2>
+          <p class="slide-desc">معالجة فورية ومحلية على معالج الهاتف الذكي دون الحاجة لأي اتصال بالإنترنت</p>
+        </div>
+        <div class="slide-num-indicator">07 / 08</div>
+      </div>
+
+      <div class="slide-content">
+        <div class="grid-3">
+          <div class="card card-blue">
+            <div class="card-title">
+              <span class="icon">📱</span>
+              <span>واجهة Flutter عصرية</span>
+            </div>
+            <p class="card-text">
+              • التقاط مباشر بالكاميرا أو اختيار صور من المعرض.<br>
+              • رسم تفاعلي لمربعات الحروف مع نسبة الثقة لكل حرف.<br>
+              • خيارات التكبير والتحريك (Pan & Zoom) لفحص التفاصيل الحجرية.
+            </p>
+          </div>
+
+          <div class="card card-emerald">
+            <div class="card-title">
+              <span class="icon">⚡</span>
+              <span>محرك ONNX المدمج</span>
+            </div>
+            <p class="card-text">
+              • حجم النموذج مدمج: <strong>42.7 MB</strong> فقط.<br>
+              • استدلال مباشر على وحدة المعالجة المركزية (CPU/NPU) للجوال.<br>
+              • زمن الاستدلال: أقل من <strong>180 ميلي ثانية</strong> للصورة الواحدة.
+            </p>
+          </div>
+
+          <div class="card card-amber">
+            <div class="card-title">
+              <span class="icon">🔠</span>
+              <span>المعالجة النصية التلقائية</span>
+            </div>
+            <p class="card-text">
+              • ترتيب تلقائي للحروف من اليمين إلى اليسار (RTL Sort).<br>
+              • خوارزمية NMS متطورة لمنع تكرار الصناديق المتداخلة.<br>
+              • تحويل الحروف الصفائية إلى نصوص عربية وترميز صوتي (Transliteration).
+            </p>
+          </div>
+        </div>
+
+        <div class="card card-highlight">
+          <div class="card-title">
+            <span class="icon">🔒</span>
+            <span>معمارية الخصوصية وعدم الاعتماد على الخوادم (Zero Server Dependency)</span>
+          </div>
+          <div class="flow-steps" style="margin-top: 6px;">
+            <div class="flow-step" style="text-align: center;">
+              <div style="font-size: 26px;">📷</div>
+              <strong>صورة الحجر</strong>
+              <div style="font-size: 12px; color: var(--text-light);">كاميرا الجوال</div>
+            </div>
+            <div style="display: flex; align-items: center; font-size: 24px; color: #94a3b8;">➔</div>
+            <div class="flow-step" style="text-align: center;">
+              <div style="font-size: 26px;">📐</div>
+              <strong>معالجة Letterbox</strong>
+              <div style="font-size: 12px; color: var(--text-light);">640x640 NCHW</div>
+            </div>
+            <div style="display: flex; align-items: center; font-size: 24px; color: #94a3b8;">➔</div>
+            <div class="flow-step" style="text-align: center; background: #ecfdf5; border-color: #a7f3d0;">
+              <div style="font-size: 26px;">🧠</div>
+              <strong style="color: #059669;">ONNX Runtime</strong>
+              <div style="font-size: 12px; color: #059669;">معالجة محلية 100%</div>
+            </div>
+            <div style="display: flex; align-items: center; font-size: 24px; color: #94a3b8;">➔</div>
+            <div class="flow-step" style="text-align: center;">
+              <div style="font-size: 26px;">📝</div>
+              <strong>النص المترجم</strong>
+              <div style="font-size: 12px; color: var(--text-light);">عرض فوري للمستخدم</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: Conclusion & Future Horizons -->
+    <section class="slide-stage" id="slide-8">
+      <div class="slide-header">
+        <div>
+          <span class="slide-badge">الخاتمة والتوصيات</span>
+          <h2 class="slide-title">الإنجازات المحققة والآفاق المستقبلية للمشروع</h2>
+          <p class="slide-desc">نقلة نوعية في رقمنة النقوش الأثرية وحماية التراث العربي القديم</p>
+        </div>
+        <div class="slide-num-indicator">08 / 08</div>
+      </div>
+
+      <div class="slide-content">
+        <div class="grid-2">
+          <div class="card card-highlight">
+            <div class="card-title">
+              <span class="icon">🏆</span>
+              <span>أبرز ما تم إنجازه بنجاح</span>
+            </div>
+            <p class="card-text">
+              ✅ <strong>أول نظام OCR صفائي مكتمل الأركان</strong> يعمل كلياً على الهاتف الذكي بدون إنترنت.<br>
+              ✅ <strong>دقة قياسية عالمية 99.3%</strong> على صخور أثرية حقيقية بالغة الصعوبة والتآكل.<br>
+              ✅ <strong>حل جذري لمشكلة الكتابة المستمرة</strong> عبر خوارزمية التقطيع الثلاثية لتعريف الكلمات.<br>
+              ✅ <strong>بناء منصة توسيم أثرية متخصصة</strong> تدعم تقنيات Human-in-the-Loop لتسريع التوثيق.<br>
+              ✅ <strong>نسبة خطأ متدنية جداً:</strong> خطأ الحرف (CER) لا يتجاوز 1.8%، وخطأ الكلمة (WER) 4.5%.
+            </p>
+          </div>
+
+          <div class="card card-blue">
+            <div class="card-title">
+              <span class="icon">🚀</span>
+              <span>الآفاق والتطويرات المستقبلية المقترحة</span>
+            </div>
+            <p class="card-text">
+              1. <strong>التوسع للغات السامية الشقيقة:</strong> تطبيق نفس المنهجية على الخط الثمودي، واللحياني، والنبطي القديم.<br>
+              2. <strong>نماذج التقطيع النسيجي (Instance Segmentation):</strong> عزل النقوش الحلزونية والدائرية الشديدة الانحناء بخرائط بكسلية دقيقة.<br>
+              3. <strong>الربط بنماذج الذكاء الاصطناعي التوليدي اللغوي (LLM):</strong> لإكمال الحروف المكسورة أثرياً والتنبؤ بالمعاني المفقودة سياقياً.<br>
+              4. <strong>أطلس أثري رقمي مفتوح:</strong> ربط التطبيق بقواعد بيانات جغرافية لتوثيق مواقع الاكتشافات الميدانية.
+            </p>
+          </div>
+        </div>
+
+        <div class="card card-emerald" style="text-align: center; padding: 24px;">
+          <h3 style="font-size: 21px; font-weight: 900; color: var(--accent-emerald); margin-bottom: 6px;">
+            تراث الأجداد مدعوماً بأحدث تقنيات المستقبل 🏛️ ⚡
+          </h3>
+          <p style="font-size: 14.5px; color: var(--text-muted); max-width: 800px; margin: 0 auto;">
+            يمثل هذا المشروع جسراً علمياً يربط بين الذكاء الاصطناعي فائق التطور والآثار التاريخية العريقة، محولاً صخور الصحراء الصامتة إلى نصوص حية ومقروءة بلمسة زر واحدة.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Slide Controller -->
+  <footer class="bottom-controller">
+    <div class="nav-buttons">
+      <button class="btn btn-outline" id="prevBtn" onclick="changeSlide(-1)">
+        <span>السابق</span>
+        <span>⬅️</span>
+      </button>
+      <button class="btn btn-primary" id="nextBtn" onclick="changeSlide(1)">
+        <span>➡️</span>
+        <span>التالي</span>
+      </button>
+    </div>
+
+    <!-- Dots -->
+    <div class="slide-dots" id="slideDots"></div>
+
+    <div style="font-size: 13px; font-weight: 700; color: var(--text-light);">
+      يمكنك التنقل باستخدام <strong>أسهم لوحة المفاتيح</strong> أو الأزرار
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <span id="toastIcon">📸</span>
+    <span id="toastMsg">تم حفظ الشريحة بنجاح!</span>
+  </div>
+
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 8;
+
+    // Initialize dots
+    const dotsContainer = document.getElementById('slideDots');
+    for (let i = 1; i <= totalSlides; i++) {
+      const dot = document.createElement('div');
+      dot.classList.add('dot');
+      if (i === 1) dot.classList.add('active');
+      dot.onclick = () => goToSlide(i);
+      dotsContainer.appendChild(dot);
+    }
+
+    function updatePresentation() {
+      // Update slides
+      for (let i = 1; i <= totalSlides; i++) {
+        const slide = document.getElementById('slide-' + i);
+        if (slide) {
+          slide.classList.toggle('active', i === currentSlide);
+        }
+      }
+
+      // Update dots
+      const dots = document.querySelectorAll('.dot');
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle('active', (idx + 1) === currentSlide);
+      });
+
+      // Update progress bar
+      const progress = (currentSlide / totalSlides) * 100;
+      document.getElementById('progressBar').style.width = progress + '%';
+
+      // Update button states
+      document.getElementById('prevBtn').disabled = currentSlide === 1;
+      document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+    }
+
+    function changeSlide(direction) {
+      const target = currentSlide + direction;
+      if (target >= 1 && target <= totalSlides) {
+        currentSlide = target;
+        updatePresentation();
+      }
+    }
+
+    function goToSlide(slideNum) {
+      if (slideNum >= 1 && slideNum <= totalSlides) {
+        currentSlide = slideNum;
+        updatePresentation();
+      }
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        changeSlide(1); // RTL: Left arrow goes next
+      } else if (e.key === 'ArrowRight') {
+        changeSlide(-1); // RTL: Right arrow goes previous
+      }
+    });
+
+    // Toast Utility
+    function showToast(msg, icon = '📸') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').innerText = msg;
+      document.getElementById('toastIcon').innerText = icon;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    // Save Single Slide Image (HTML2Canvas)
+    async function saveCurrentSlideImage() {
+      const activeSlide = document.getElementById('slide-' + currentSlide);
+      if (!activeSlide) return;
+
+      showToast('يجري التقاط الشريحة بدقة فائقة...', '⏳');
+
+      try {
+        const canvas = await html2canvas(activeSlide, {
+          scale: 2, // High resolution for presentation slides
+          useCORS: true,
+          backgroundColor: '#ffffff',
+          logging: false
+        });
+
+        const link = document.createElement('a');
+        link.download = `شريحة_صفائية_${currentSlide}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+
+        showToast(`تم حفظ الشريحة ${currentSlide} كصورة PNG بنجاح!`, '✅');
+      } catch (err) {
+        console.error(err);
+        showToast('حدث خطأ أثناء التقاط الصورة. يمكنك استخدام Print لـ PDF.', '❌');
+      }
+    }
+
+    // Save All Slides Sequentially
+    async function saveAllSlidesImages() {
+      showToast('بدء حفظ جميع الشرائح كصور... يرجى الانتظار ثوانٍ', '⏳');
+      const prevSlide = currentSlide;
+
+      for (let i = 1; i <= totalSlides; i++) {
+        goToSlide(i);
+        await new Promise(r => setTimeout(r, 400)); // Allow DOM to render
+        const slide = document.getElementById('slide-' + i);
+        
+        try {
+          const canvas = await html2canvas(slide, {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: '#ffffff',
+            logging: false
+          });
+
+          const link = document.createElement('a');
+          link.download = `شريحة_صفائية_${i}.png`;
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+          await new Promise(r => setTimeout(r, 300));
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      goToSlide(prevSlide);
+      showToast('تم حفظ جميع الشرائح الثمان بنجاح!', '🎉');
+    }
+
+    updatePresentation();
+  </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+{
+  "image_path": "AAWHA 56/images/0121_AAWHA_56_01.jpg",
+  "dataset": "inscriptions",
+  "inscription_siglum": "AAWHA 56",
+  "direction": "BOUSTROPHEDON",
+  "transliteration": "—",
+  "translation": "—",
+  "annotated_at": "2026-09-08T17:50:49.637720",
+  "label_file": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\labels\\0121_AAWHA_56_01.txt",
+  "image_copy": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\images\\0121_AAWHA_56_01.jpg",
+  "boxes": [
+    {
+      "order": 1,
+      "class_id": 26,
+      "class_name": "zayn",
+      "xc": 0.6556461726248961,
+      "yc": 0.4079483969465649,
+      "w": 0.16588234524979217,
+      "h": 0.37874320610687023
+    },
+    {
+      "order": 2,
+      "class_id": 3,
+      "class_name": "dal",
+      "xc": 0.53505,
+      "yc": 0.38591,
+      "w": 0.10166,
+      "h": 0.38137
+    },
+    {
+      "order": 3,
+      "class_id": 13,
+      "class_name": "lam",
+      "xc": 0.46848,
+      "yc": 0.34297,
+      "w": 0.10191,
+      "h": 0.3695
+    },
+    {
+      "order": 4,
+      "class_id": 13,
+      "class_name": "lam",
+      "xc": 0.39159,
+      "yc": 0.32215,
+      "w": 0.12307,
+      "h": 0.38524
+    },
+    {
+      "order": 5,
+      "class_id": 26,
+      "class_name": "zayn",
+      "xc": 0.8553890393772201,
+      "yc": 0.3570513740458016,
+      "w": 0.15430482805532464,
+      "h": 0.2639717557251908
+    }
+  ]
+}

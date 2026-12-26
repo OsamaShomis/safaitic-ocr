@@ -1,0 +1,85 @@
+{
+  "image_path": "AAEK 268/images/im0037744.jpg",
+  "dataset": "inscriptions2",
+  "inscription_siglum": "AAEK 268",
+  "direction": "BOUSTROPHEDON",
+  "transliteration": "l s²kr bn hf",
+  "translation": "By S²kr son of Hf",
+  "annotated_at": "2026-09-07T22:13:32.983549",
+  "label_file": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\labels\\im0037744.txt",
+  "image_copy": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\images\\im0037744.jpg",
+  "boxes": [
+    {
+      "order": 1,
+      "class_id": 13,
+      "class_name": "lam",
+      "xc": 0.25312500000000004,
+      "yc": 0.24166666666666664,
+      "w": 0.26562499999999994,
+      "h": 0.1375
+    },
+    {
+      "order": 2,
+      "class_id": 19,
+      "class_name": "sad",
+      "xc": 0.27734375000000006,
+      "yc": 0.359375,
+      "w": 0.30156249999999996,
+      "h": 0.18124999999999997
+    },
+    {
+      "order": 3,
+      "class_id": 12,
+      "class_name": "kaf",
+      "xc": 0.31875,
+      "yc": 0.5125000000000001,
+      "w": 0.259375,
+      "h": 0.23749999999999996
+    },
+    {
+      "order": 4,
+      "class_id": 6,
+      "class_name": "fa",
+      "xc": 0.67421875,
+      "yc": 0.521875,
+      "w": 0.12656250000000005,
+      "h": 0.24791666666666665
+    },
+    {
+      "order": 5,
+      "class_id": 9,
+      "class_name": "ha",
+      "xc": 0.59140625,
+      "yc": 0.621875,
+      "w": 0.13281249999999994,
+      "h": 0.2604166666666667
+    },
+    {
+      "order": 6,
+      "class_id": 15,
+      "class_name": "nun",
+      "xc": 0.53984375,
+      "yc": 0.678125,
+      "w": 0.07656249999999998,
+      "h": 0.11874999999999991
+    },
+    {
+      "order": 7,
+      "class_id": 2,
+      "class_name": "ba",
+      "xc": 0.43984375,
+      "yc": 0.7135416666666666,
+      "w": 0.1484375,
+      "h": 0.11041666666666672
+    },
+    {
+      "order": 8,
+      "class_id": 17,
+      "class_name": "ra",
+      "xc": 0.38984375000000004,
+      "yc": 0.6416666666666666,
+      "w": 0.22031250000000002,
+      "h": 0.15416666666666665
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "image_path": "ZSSH 34/images/im0087405.jpg",
+  "dataset": "inscriptions2",
+  "inscription_siglum": "ZSSH 34",
+  "direction": "BOUSTROPHEDON",
+  "transliteration": "yzgr",
+  "translation": "Yzgr",
+  "annotated_at": "2026-09-08T01:39:38.659821",
+  "label_file": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\labels\\im0087405.txt",
+  "image_copy": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\images\\im0087405.jpg",
+  "boxes": [
+    {
+      "order": 1,
+      "class_id": 25,
+      "class_name": "ya",
+      "xc": 0.28562901980962185,
+      "yc": 0.6115384615384616,
+      "w": 0.09558013892462053,
+      "h": 0.3707692307692308
+    },
+    {
+      "order": 2,
+      "class_id": 7,
+      "class_name": "gim",
+      "xc": 0.515688191407255,
+      "yc": 0.5446153846153846,
+      "w": 0.21561101106251607,
+      "h": 0.20615384615384613
+    },
+    {
+      "order": 3,
+      "class_id": 17,
+      "class_name": "ra",
+      "xc": 0.6940674041677387,
+      "yc": 0.48,
+      "w": 0.12781065088757393,
+      "h": 0.36615384615384616
+    },
+    {
+      "order": 4,
+      "class_id": 26,
+      "class_name": "zayn",
+      "xc": 0.35786982248520716,
+      "yc": 0.6292307692307693,
+      "w": 0.12892204785181371,
+      "h": 0.3507692307692307
+    }
+  ]
+}

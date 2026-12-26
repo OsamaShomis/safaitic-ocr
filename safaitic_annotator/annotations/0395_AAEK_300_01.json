@@ -1,0 +1,67 @@
+{
+  "image_path": "AAEK 300/images/0395_AAEK_300_01.jpg",
+  "dataset": "inscriptions2",
+  "inscription_siglum": "AAEK 300",
+  "direction": "BOUSTROPHEDON",
+  "transliteration": "l mdʾ bn ḫr bn gmr bn zdʾl",
+  "translation": "By Mdʾ son of Ḫr son of Gmr son of Zdʾl",
+  "annotated_at": "2026-09-09T11:34:53.859541",
+  "label_file": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\labels\\0395_AAEK_300_01.txt",
+  "image_copy": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\images\\0395_AAEK_300_01.jpg",
+  "boxes": [
+    {
+      "order": 1,
+      "class_id": 10,
+      "class_name": "hha",
+      "xc": 0.86227,
+      "yc": 0.38352,
+      "w": 0.16401,
+      "h": 0.24504
+    },
+    {
+      "order": 2,
+      "class_id": 15,
+      "class_name": "nun",
+      "xc": 0.83856,
+      "yc": 0.92352,
+      "w": 0.09196,
+      "h": 0.12602
+    },
+    {
+      "order": 3,
+      "class_id": 7,
+      "class_name": "gim",
+      "xc": 0.58201,
+      "yc": 0.42267,
+      "w": 0.18604,
+      "h": 0.24729
+    },
+    {
+      "order": 4,
+      "class_id": 15,
+      "class_name": "nun",
+      "xc": 0.50503,
+      "yc": 0.36777,
+      "w": 0.05257,
+      "h": 0.09624
+    },
+    {
+      "order": 5,
+      "class_id": 7,
+      "class_name": "gim",
+      "xc": 0.43361,
+      "yc": 0.41043,
+      "w": 0.16707,
+      "h": 0.2185
+    },
+    {
+      "order": 6,
+      "class_id": 12,
+      "class_name": "kaf",
+      "xc": 0.17305,
+      "yc": 0.32881,
+      "w": 0.1663,
+      "h": 0.25103
+    }
+  ]
+}

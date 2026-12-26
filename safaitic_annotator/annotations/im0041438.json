@@ -1,0 +1,12 @@
+{
+  "image_path": "ZSIJ 132/images/im0041438.jpg",
+  "dataset": "inscriptions2",
+  "inscription_siglum": "ZSIJ 132",
+  "direction": "BOUSTROPHEDON",
+  "transliteration": "l ʿmtr bn ʿbdy bn klb",
+  "translation": "By ʿmtr son of ʿbdy son of Klb",
+  "annotated_at": "2026-09-09T11:30:32.508383",
+  "label_file": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\labels\\im0041438.txt",
+  "image_copy": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\images\\im0041438.jpg",
+  "boxes": []
+}

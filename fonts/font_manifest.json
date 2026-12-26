@@ -1,0 +1,41 @@
+{
+  "project": "safaitic_ocr_v2",
+  "encoding": "native Safaitic Unicode",
+  "unicode_range": ["U+10A80", "U+10A9C"],
+  "variants": ["Normal", "Square"],
+  "class_order": [
+    {"class_id": 0, "glyph_name": "alif", "unicode": "U+10A91", "char": "𐪑"},
+    {"class_id": 1, "glyph_name": "ayn", "unicode": "U+10A92", "char": "𐪒"},
+    {"class_id": 2, "glyph_name": "ba", "unicode": "U+10A88", "char": "𐪈"},
+    {"class_id": 3, "glyph_name": "dal", "unicode": "U+10A95", "char": "𐪕"},
+    {"class_id": 4, "glyph_name": "dhal", "unicode": "U+10A99", "char": "𐪙"},
+    {"class_id": 5, "glyph_name": "dad", "unicode": "U+10A93", "char": "𐪓"},
+    {"class_id": 6, "glyph_name": "fa", "unicode": "U+10A90", "char": "𐪐"},
+    {"class_id": 7, "glyph_name": "gim", "unicode": "U+10A94", "char": "𐪔"},
+    {"class_id": 8, "glyph_name": "ghayn", "unicode": "U+10A96", "char": "𐪖"},
+    {"class_id": 9, "glyph_name": "ha", "unicode": "U+10A80", "char": "𐪀"},
+    {"class_id": 10, "glyph_name": "hha", "unicode": "U+10A82", "char": "𐪂"},
+    {"class_id": 11, "glyph_name": "kha", "unicode": "U+10A8D", "char": "𐪍"},
+    {"class_id": 12, "glyph_name": "kaf", "unicode": "U+10A8B", "char": "𐪋"},
+    {"class_id": 13, "glyph_name": "lam", "unicode": "U+10A81", "char": "𐪁"},
+    {"class_id": 14, "glyph_name": "mim", "unicode": "U+10A83", "char": "𐪃"},
+    {"class_id": 15, "glyph_name": "nun", "unicode": "U+10A8C", "char": "𐪌"},
+    {"class_id": 16, "glyph_name": "qaf", "unicode": "U+10A84", "char": "𐪄"},
+    {"class_id": 17, "glyph_name": "ra", "unicode": "U+10A87", "char": "𐪇"},
+    {"class_id": 18, "glyph_name": "shin", "unicode": "U+10A86", "char": "𐪆"},
+    {"class_id": 19, "glyph_name": "sad", "unicode": "U+10A8E", "char": "𐪎"},
+    {"class_id": 20, "glyph_name": "sin", "unicode": "U+10A8A", "char": "𐪊"},
+    {"class_id": 21, "glyph_name": "ta", "unicode": "U+10A89", "char": "𐪉"},
+    {"class_id": 22, "glyph_name": "tha", "unicode": "U+10A9B", "char": "𐪛"},
+    {"class_id": 23, "glyph_name": "tta", "unicode": "U+10A97", "char": "𐪗"},
+    {"class_id": 24, "glyph_name": "waw", "unicode": "U+10A85", "char": "𐪅"},
+    {"class_id": 25, "glyph_name": "ya", "unicode": "U+10A9A", "char": "𐪚"},
+    {"class_id": 26, "glyph_name": "zayn", "unicode": "U+10A98", "char": "𐪘"},
+    {"class_id": 27, "glyph_name": "za", "unicode": "U+10A9C", "char": "𐪜"}
+  ],
+  "verification": {
+    "glyph_count_per_font": 29,
+    "missing_codepoints": [],
+    "fonts": ["Safaitic-Normal.ttf", "Safaitic-Square.ttf"]
+  }
+}

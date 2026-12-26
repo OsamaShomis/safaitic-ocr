@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safaitic Annotator Pro 🪨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css?v=2.7">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     HEADER
+══════════════════════════════════════════════════════════ -->
+<header id="app-header">
+  <div class="header-left">
+    <span class="logo">🪨</span>
+    <span class="app-title">Safaitic Annotator Pro</span>
+    <span class="badge-version">v2.0</span>
+  </div>
+  <div class="header-center">
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="header-progress-bar"></div>
+    </div>
+    <span class="progress-text" id="header-progress-text">Loading…</span>
+  </div>
+  <div class="header-right">
+    <a href="/test" class="btn-nav-lab" title="فتح مختبر فحص واستخراج النصوص" style="text-decoration:none; background:linear-gradient(135deg,#00e5ff,#10b981); color:#000; padding:5px 12px; border-radius:6px; font-size:12px; font-weight:800; display:inline-flex; align-items:center; gap:4px; margin-left:10px;">🧪 مختبر الـ OCR</a>
+    <span class="conf-label">Conf:</span>
+    <input type="range" id="conf-slider" min="0.1" max="0.9" step="0.05" value="0.25">
+    <span id="conf-val" class="conf-val">0.25</span>
+    <button id="btn-theme" title="Toggle Day / Night mode">☀ Day</button>
+    <button class="btn-icon" id="btn-shortcuts" title="Keyboard Shortcuts">⌨</button>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════════════════════
+     MAIN LAYOUT
+══════════════════════════════════════════════════════════ -->
+<div id="app-body">
+
+  <!-- ── LEFT: Gallery ─────────────────────────────── -->
+  <aside id="panel-gallery">
+    <div class="panel-header">
+      <span>📂 Inscriptions</span>
+      <span id="gallery-count" class="chip">…</span>
+    </div>
+    <div class="dataset-wrap">
+      <div class="dataset-select-label">
+        <span>📦 مجموعة البيانات / Dataset</span>
+      </div>
+      <select id="dataset-selector" class="dataset-select" title="اختر مجلد النقوش للعرض">
+        <option value="inscriptions2" selected>📁 المجموعة 2 (الجديدة - inscriptions2)</option>
+        <option value="inscriptions">📁 المجموعة 1 (السابقة - inscriptions)</option>
+      </select>
+    </div>
+    <div class="search-wrap">
+      <input type="text" id="gallery-search" placeholder="🔍  Search AAEK, AAWHA…" autocomplete="off">
+    </div>
+    <div class="filter-tabs">
+      <button class="tab-btn active" data-filter="all">All</button>
+      <button class="tab-btn" data-filter="done">✅ Done</button>
+      <button class="tab-btn" data-filter="partial">🟡 Partial</button>
+      <button class="tab-btn" data-filter="todo">🔴 Todo</button>
+    </div>
+    <ul id="gallery-list"></ul>
+  </aside>
+
+  <!-- ── CENTER: Canvas + Toolbar ──────────────────── -->
+  <main id="panel-canvas">
+
+    <!-- Image Navigation -->
+    <div id="img-nav-bar">
+      <button class="btn-nav" id="btn-prev-img">◀ Prev</button>
+      <span id="img-nav-info" class="img-nav-info">—</span>
+      <button class="btn-nav" id="btn-next-img">Next ▶</button>
+    </div>
+
+    <!-- Image Filters Toolbar -->
+    <div id="filter-bar">
+      <span class="filter-label">🎨 Enhance:</span>
+      <button class="filter-btn active" data-mode="original">Original</button>
+      <button class="filter-btn" data-mode="clahe">CLAHE</button>
+      <button class="filter-btn" data-mode="unsharp">Sharpen</button>
+      <button class="filter-btn" data-mode="gamma">Gamma ☀</button>
+      <button class="filter-btn" data-mode="grayscale">Gray</button>
+      <button class="filter-btn" data-mode="invert">Invert</button>
+      <button class="filter-btn" data-mode="emboss">Emboss</button>
+      <button class="filter-btn" data-mode="tophat">TopHat</button>
+      <button class="filter-btn" data-mode="edge">Edges</button>
+      <span class="filter-label" style="margin-left:12px;">Strength:</span>
+      <input type="range" id="filter-strength" min="0.2" max="3.0" step="0.1" value="1.0">
+      <span id="filter-strength-val" class="conf-val">1.0</span>
+      <!-- CSS quick filters -->
+      <span class="filter-label" style="margin-left:12px;">CSS:</span>
+      <input type="range" id="css-brightness" min="0.2" max="3" step="0.05" value="1" title="Brightness">
+      <span class="css-label">☀</span>
+      <input type="range" id="css-contrast" min="0.2" max="4" step="0.1" value="1" title="Contrast">
+      <span class="css-label">◑</span>
+      <button class="filter-btn" id="btn-css-reset">↺</button>
+    </div>
+
+    <!-- Canvas wrapper -->
+    <div id="canvas-wrap">
+      <canvas id="main-canvas"></canvas>
+      <div id="canvas-placeholder">
+        <div class="placeholder-icon">🪨</div>
+        <div>Select an inscription from the gallery</div>
+      </div>
+    </div>
+
+    <!-- Metadata & Controls bar -->
+    <div id="meta-bar">
+      <div class="meta-info">
+        <span class="meta-label">Transliteration:</span>
+        <span id="meta-translit" class="meta-value">—</span>
+        <span class="meta-label" style="margin-left:16px;">Translation:</span>
+        <span id="meta-translation" class="meta-value">—</span>
+      </div>
+      <div class="action-bar">
+        <div class="direction-group">
+          <span class="meta-label">Direction:</span>
+          <button class="dir-btn active" id="btn-rtl" data-dir="RTL" title="Right to Left">◀ RTL</button>
+          <button class="dir-btn"        id="btn-ltr" data-dir="LTR" title="Left to Right">LTR ▶</button>
+          <button class="dir-btn"        id="btn-boustro" data-dir="BOUSTROPHEDON" title="Boustrophedon (Both directions)">🔁 Boustro</button>
+        </div>
+        <button class="btn-action btn-auto" id="btn-auto-label">🤖 Auto-Label</button>
+        <button class="btn-action btn-clear" id="btn-clear">🗑 Clear</button>
+        <button class="btn-action btn-save" id="btn-save">💾 Save & Next</button>
+      </div>
+    </div>
+
+    <!-- Transliteration Reference Bar -->
+    <div id="ref-bar">
+      <div id="ref-bar-header">
+        <span class="ref-title">📖 Transliteration Reference</span>
+        <div class="glyph-style-group" title="Font Style / نمط الخط">
+          <button class="style-toggle-btn active" data-style="both" title="عرض الخطين معاً (عادي + مربعي)">🔀 كلاهما Both</button>
+          <button class="style-toggle-btn" data-style="normal" title="الخط العادي (Normal)">🔤 عادي Normal</button>
+          <button class="style-toggle-btn" data-style="square" title="الخط المربعي (Square)">🔲 مربعي Square</button>
+        </div>
+        <button id="btn-ref-toggle" title="Show/Hide reference">▲ Hide</button>
+      </div>
+      <div id="ref-bar-content">
+        <!-- 28 character cards — populated by JS -->
+      </div>
+    </div>
+
+    <!-- Status bar -->
+    <div id="status-bar">
+      <span id="status-msg">Ready</span>
+      <span id="box-count-info"></span>
+    </div>
+
+  </main>
+
+  <!-- ── RIGHT: Classes Panel ───────────────────────── -->
+  <aside id="panel-classes">
+    <div class="panel-header">
+      <span>🔤 Characters</span>
+      <span class="chip">28</span>
+    </div>
+
+    <!-- Selected box info -->
+    <div id="selected-box-info">
+      <span id="selected-box-label">Click a box to select</span>
+    </div>
+
+    <!-- ── Sequence Panel (ترتيب قراءة الحروف) ─────────────────── -->
+    <div class="sequence-panel" id="sequence-panel">
+      <div class="sequence-header">
+        <span style="font-weight:700; color:var(--accent);">🔢 ترتيب الحروف (Reading Order)</span>
+        <div class="sequence-controls">
+          <button class="btn-order-tool" id="btn-toggle-path" title="إظهار / إخفاء خطوط الأسهم والمسار">👁️ خط المسار: مخفي</button>
+        </div>
+      </div>
+
+      <!-- Quick auto-sort bar -->
+      <div class="sequence-sort-bar">
+        <button class="btn-sort-tool" id="btn-sort-rtl" title="ترتيب الحروف أوتوماتيكياً من اليمين إلى اليسار (RTL)">◀ يمين RTL</button>
+        <button class="btn-sort-tool" id="btn-sort-ltr" title="ترتيب الحروف أوتوماتيكياً من اليسار إلى اليمين (LTR)">يسار LTR ▶</button>
+        <button class="btn-sort-tool" id="btn-sort-reverse" title="عكس ترتيب الحروف بالكامل">🔄 عكس</button>
+        <button class="btn-sort-tool" id="btn-click-order" title="تفعيل الترقيم بالنقر: انقر على الحروف بالترتيب على الصخرة">🎯 ترقيم بالنقر</button>
+      </div>
+
+      <!-- Selected box order changer -->
+      <div class="selected-order-bar" id="selected-order-bar" style="display:none;">
+        <span class="sel-order-text">ترتيب الحرف:</span>
+        <input type="number" id="input-box-order" min="1" max="50" style="width:48px; text-align:center; padding:2px 4px; font-weight:bold; background:var(--bg-panel); border:1px solid var(--accent); color:var(--text-primary); border-radius:4px;">
+        <button class="btn-order-step" id="btn-order-up" title="تقديم الحرف للأمام خطوة ([)">⬆️</button>
+        <button class="btn-order-step" id="btn-order-down" title="تأخير الحرف للخلف خطوة (])">⬇️</button>
+      </div>
+
+      <!-- Sequence List Chips -->
+      <div class="sequence-list" id="sequence-list" title="انقر على أي حرف لتحديده على الصورة">
+        <span class="seq-empty">لا توجد حروف محددة حالياً</span>
+      </div>
+    </div>
+
+
+    <!-- Class grid -->
+    <div id="class-grid">
+      <!-- Populated by JS -->
+    </div>
+
+    <div class="panel-header" style="margin-top:12px;">
+      <span>⌨ Shortcuts</span>
+    </div>
+    <div id="shortcut-hint">
+      <div><kbd>Drag</kbd> Draw box</div>
+      <div><kbd>Click</kbd> Select box</div>
+      <div><kbd>Del</kbd> Delete selected</div>
+      <div><kbd>1–9</kbd> Class 1–9</div>
+      <div><kbd>Q–Z</kbd> Class 10–28</div>
+      <div><kbd>Esc</kbd> Deselect</div>
+    </div>
+  </aside>
+
+</div><!-- /app-body -->
+
+<!-- Shortcuts modal -->
+<div id="shortcuts-modal" class="modal hidden">
+  <div class="modal-box">
+    <div class="modal-header">Keyboard Shortcuts <button id="modal-close">✕</button></div>
+    <table class="shortcut-table">
+      <tr><th>Key</th><th>Action</th></tr>
+      <tr><td>Drag (left-click)</td><td>Draw new bounding box</td></tr>
+      <tr><td>Click on box</td><td>Select box</td></tr>
+      <tr><td>Drag selected box</td><td>Move box</td></tr>
+      <tr><td>Delete / Backspace</td><td>Delete selected box</td></tr>
+      <tr><td>Escape</td><td>Deselect / Cancel draw</td></tr>
+      <tr><td>1 – 9</td><td>Assign class 1–9 to selected box</td></tr>
+      <tr><td>Q W E R T Y U I O</td><td>Assign class 10–18</td></tr>
+      <tr><td>A S D F G H J K L</td><td>Assign class 19–27</td></tr>
+      <tr><td>Z</td><td>Assign class 28</td></tr>
+      <tr><td>Ctrl+S</td><td>Save annotation</td></tr>
+      <tr><td>← →</td><td>Previous / Next image</td></tr>
+    </table>
+  </div>
+</div>
+
+<script>
+  // Inject class names from server
+  window.CLASS_NAMES = {{ class_names | tojson }};
+  window.NC = {{ nc }};
+</script>
+<script src="/static/js/annotator.js?v=2.7"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+{
+  "image_path": "AAEK 22/images/0022_AAEK_22_01.jpg",
+  "dataset": "inscriptions2",
+  "inscription_siglum": "AAEK 22",
+  "direction": "BOUSTROPHEDON",
+  "transliteration": "l gmm bn fḫtt",
+  "translation": "By Gmm son of Fḫtt",
+  "annotated_at": "2026-09-09T11:32:08.974509",
+  "label_file": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\labels\\0022_AAEK_22_01.txt",
+  "image_copy": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\images\\0022_AAEK_22_01.jpg",
+  "boxes": [
+    {
+      "order": 1,
+      "class_id": 21,
+      "class_name": "ta",
+      "xc": 0.84426,
+      "yc": 0.59336,
+      "w": 0.09371,
+      "h": 0.16272
+    },
+    {
+      "order": 2,
+      "class_id": 21,
+      "class_name": "ta",
+      "xc": 0.77916,
+      "yc": 0.60384,
+      "w": 0.08796,
+      "h": 0.15203
+    },
+    {
+      "order": 3,
+      "class_id": 11,
+      "class_name": "kha",
+      "xc": 0.70656,
+      "yc": 0.58926,
+      "w": 0.10934,
+      "h": 0.25708
+    },
+    {
+      "order": 4,
+      "class_id": 6,
+      "class_name": "fa",
+      "xc": 0.63304,
+      "yc": 0.59024,
+      "w": 0.08874,
+      "h": 0.2791
+    },
+    {
+      "order": 5,
+      "class_id": 15,
+      "class_name": "nun",
+      "xc": 0.58688,
+      "yc": 0.55253,
+      "w": 0.03581,
+      "h": 0.07013
+    },
+    {
+      "order": 6,
+      "class_id": 2,
+      "class_name": "ba",
+      "xc": 0.54107,
+      "yc": 0.59923,
+      "w": 0.09451,
+      "h": 0.15692
+    },
+    {
+      "order": 7,
+      "class_id": 14,
+      "class_name": "mim",
+      "xc": 0.44061,
+      "yc": 0.63043,
+      "w": 0.15805,
+      "h": 0.25198
+    },
+    {
+      "order": 8,
+      "class_id": 14,
+      "class_name": "mim",
+      "xc": 0.31312,
+      "yc": 0.62607,
+      "w": 0.14097,
+      "h": 0.23697
+    },
+    {
+      "order": 9,
+      "class_id": 7,
+      "class_name": "gim",
+      "xc": 0.18758,
+      "yc": 0.60408,
+      "w": 0.12858,
+      "h": 0.16342
+    },
+    {
+      "order": 10,
+      "class_id": 13,
+      "class_name": "lam",
+      "xc": 0.10856,
+      "yc": 0.58546,
+      "w": 0.0845,
+      "h": 0.32551
+    }
+  ]
+}

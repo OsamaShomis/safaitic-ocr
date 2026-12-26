@@ -1,0 +1,58 @@
+{
+  "image_path": "AAEK 307/images/0402_AAEK_307_01.jpg",
+  "dataset": "inscriptions2",
+  "inscription_siglum": "AAEK 307",
+  "direction": "BOUSTROPHEDON",
+  "transliteration": "l mdʾ bn ḫr bn gmr bn zdʾl",
+  "translation": "By Mdʾ son of Ḫr son of Gmr son of Zdʾl",
+  "annotated_at": "2026-09-09T11:35:09.490990",
+  "label_file": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\labels\\0402_AAEK_307_01.txt",
+  "image_copy": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\images\\0402_AAEK_307_01.jpg",
+  "boxes": [
+    {
+      "order": 1,
+      "class_id": 0,
+      "class_name": "alif",
+      "xc": 0.6867,
+      "yc": 0.46994,
+      "w": 0.25744,
+      "h": 0.36173
+    },
+    {
+      "order": 2,
+      "class_id": 25,
+      "class_name": "ya",
+      "xc": 0.58669,
+      "yc": 0.5024,
+      "w": 0.17547,
+      "h": 0.3436
+    },
+    {
+      "order": 3,
+      "class_id": 0,
+      "class_name": "alif",
+      "xc": 0.45481,
+      "yc": 0.46293,
+      "w": 0.18868,
+      "h": 0.43994
+    },
+    {
+      "order": 4,
+      "class_id": 3,
+      "class_name": "dal",
+      "xc": 0.35363,
+      "yc": 0.49825,
+      "w": 0.15516,
+      "h": 0.3677
+    },
+    {
+      "order": 5,
+      "class_id": 13,
+      "class_name": "lam",
+      "xc": 0.25167,
+      "yc": 0.4998,
+      "w": 0.14187,
+      "h": 0.41242
+    }
+  ]
+}

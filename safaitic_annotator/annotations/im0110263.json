@@ -1,0 +1,157 @@
+{
+  "image_path": "AAWHA 15/images/im0110263.jpg",
+  "dataset": "inscriptions2",
+  "inscription_siglum": "AAWHA 15",
+  "direction": "BOUSTROPHEDON",
+  "transliteration": "l nṣr bn ʾbgr bn nʿmn ḏ- ʾl ḍf w qyẓ ʿl- brkt f h lt w ds²r w s²ʿhqwm wqyt mn- s²nʾ w ġyrt l- mrby b- bʾs¹",
+  "translation": "By Nṣr son of ʾbgr son of Nʿmn of the lineage of Ḍf and he spend the dry season at Brkt and so O Lt and Ds²r and S²ʿhqm [grant] protection from enemies and blood money for a foster child [killed] in evil circumstances",
+  "annotated_at": "2026-09-09T11:31:06.174217",
+  "label_file": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\labels\\im0110263.txt",
+  "image_copy": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\images\\im0110263.jpg",
+  "boxes": [
+    {
+      "order": 1,
+      "class_id": 13,
+      "class_name": "lam",
+      "xc": 0.62818,
+      "yc": 0.08499,
+      "w": 0.08404,
+      "h": 0.13751
+    },
+    {
+      "order": 2,
+      "class_id": 24,
+      "class_name": "waw",
+      "xc": 0.62587,
+      "yc": 0.26013,
+      "w": 0.05917,
+      "h": 0.10887
+    },
+    {
+      "order": 3,
+      "class_id": 13,
+      "class_name": "lam",
+      "xc": 0.56661,
+      "yc": 0.48565,
+      "w": 0.06385,
+      "h": 0.18285
+    },
+    {
+      "order": 4,
+      "class_id": 13,
+      "class_name": "lam",
+      "xc": 0.54565,
+      "yc": 0.50444,
+      "w": 0.04931,
+      "h": 0.16447
+    },
+    {
+      "order": 5,
+      "class_id": 17,
+      "class_name": "ra",
+      "xc": 0.52094,
+      "yc": 0.29783,
+      "w": 0.0904,
+      "h": 0.23999
+    },
+    {
+      "order": 6,
+      "class_id": 4,
+      "class_name": "dhal",
+      "xc": 0.48683,
+      "yc": 0.51843,
+      "w": 0.07898,
+      "h": 0.20874
+    },
+    {
+      "order": 7,
+      "class_id": 2,
+      "class_name": "ba",
+      "xc": 0.4507,
+      "yc": 0.29739,
+      "w": 0.10219,
+      "h": 0.25459
+    },
+    {
+      "order": 8,
+      "class_id": 2,
+      "class_name": "ba",
+      "xc": 0.43111,
+      "yc": 0.54467,
+      "w": 0.0666,
+      "h": 0.20787
+    },
+    {
+      "order": 9,
+      "class_id": 17,
+      "class_name": "ra",
+      "xc": 0.39071,
+      "yc": 0.55118,
+      "w": 0.06314,
+      "h": 0.22082
+    },
+    {
+      "order": 10,
+      "class_id": 17,
+      "class_name": "ra",
+      "xc": 0.30173,
+      "yc": 0.52188,
+      "w": 0.0771,
+      "h": 0.27531
+    },
+    {
+      "order": 11,
+      "class_id": 21,
+      "class_name": "ta",
+      "xc": 0.28721,
+      "yc": 0.2364,
+      "w": 0.13899,
+      "h": 0.19875
+    },
+    {
+      "order": 12,
+      "class_id": 17,
+      "class_name": "ra",
+      "xc": 0.24604,
+      "yc": 0.49564,
+      "w": 0.08971,
+      "h": 0.24634
+    },
+    {
+      "order": 13,
+      "class_id": 17,
+      "class_name": "ra",
+      "xc": 0.18695,
+      "yc": 0.4552,
+      "w": 0.09784,
+      "h": 0.24313
+    },
+    {
+      "order": 14,
+      "class_id": 1,
+      "class_name": "ayn",
+      "xc": 0.18005,
+      "yc": 0.3417,
+      "w": 0.03726,
+      "h": 0.06266
+    },
+    {
+      "order": 15,
+      "class_id": 13,
+      "class_name": "lam",
+      "xc": 0.1148,
+      "yc": 0.37459,
+      "w": 0.04955,
+      "h": 0.17046
+    },
+    {
+      "order": 16,
+      "class_id": 21,
+      "class_name": "ta",
+      "xc": 0.05266,
+      "yc": 0.33283,
+      "w": 0.10533,
+      "h": 0.1491
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "image_path": "AAEK 285/images/im0037762.jpg",
+  "dataset": "inscriptions2",
+  "inscription_siglum": "AAEK 285",
+  "direction": "BOUSTROPHEDON",
+  "transliteration": "l mṭn bn rʿ{ʾ}",
+  "translation": "By Mṭn son of {Rʿʾ}",
+  "annotated_at": "2026-09-07T22:18:42.529209",
+  "label_file": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\labels\\im0037762.txt",
+  "image_copy": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\images\\im0037762.jpg",
+  "boxes": [
+    {
+      "order": 1,
+      "class_id": 9,
+      "class_name": "ha",
+      "xc": 0.7703125000000001,
+      "yc": 0.4395833333333333,
+      "w": 0.11562499999999998,
+      "h": 0.31666666666666665
+    },
+    {
+      "order": 2,
+      "class_id": 14,
+      "class_name": "mim",
+      "xc": 0.20546875,
+      "yc": 0.43020833333333336,
+      "w": 0.17031250000000003,
+      "h": 0.2729166666666667
+    },
+    {
+      "order": 3,
+      "class_id": 13,
+      "class_name": "lam",
+      "xc": 0.09296874999999999,
+      "yc": 0.3927083333333333,
+      "w": 0.1140625,
+      "h": 0.26458333333333334
+    },
+    {
+      "order": 4,
+      "class_id": 23,
+      "class_name": "tta",
+      "xc": 0.36640625,
+      "yc": 0.40729166666666666,
+      "w": 0.1453125,
+      "h": 0.17291666666666666
+    },
+    {
+      "order": 5,
+      "class_id": 2,
+      "class_name": "ba",
+      "xc": 0.53203125,
+      "yc": 0.3979166666666666,
+      "w": 0.0921875,
+      "h": 0.18750000000000006
+    },
+    {
+      "order": 6,
+      "class_id": 15,
+      "class_name": "nun",
+      "xc": 0.61171875,
+      "yc": 0.4479166666666667,
+      "w": 0.057812499999999975,
+      "h": 0.11666666666666667
+    },
+    {
+      "order": 7,
+      "class_id": 15,
+      "class_name": "nun",
+      "xc": 0.45,
+      "yc": 0.40625000000000006,
+      "w": 0.059374999999999956,
+      "h": 0.1916666666666667
+    },
+    {
+      "order": 8,
+      "class_id": 1,
+      "class_name": "ayn",
+      "xc": 0.6828125,
+      "yc": 0.44166666666666665,
+      "w": 0.059374999999999956,
+      "h": 0.08749999999999997
+    }
+  ]
+}

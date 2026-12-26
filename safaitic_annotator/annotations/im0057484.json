@@ -1,0 +1,292 @@
+{
+  "image_path": "WR.D 5/images/im0057484.jpg",
+  "dataset": "inscriptions2",
+  "inscription_siglum": "WR.D 5",
+  "direction": "BOUSTROPHEDON",
+  "transliteration": "l ms¹k bn ʿlw bn gnʾl bn grmʾl",
+  "translation": "By Ms¹k son of ʿlw son of Gnʾl son of Grmʾl",
+  "annotated_at": "2026-09-09T11:30:46.405956",
+  "label_file": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\labels\\im0057484.txt",
+  "image_copy": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\images\\im0057484.jpg",
+  "boxes": [
+    {
+      "order": 1,
+      "class_id": 20,
+      "class_name": "sin",
+      "xc": 0.64208,
+      "yc": 0.71452,
+      "w": 0.07439,
+      "h": 0.18054
+    },
+    {
+      "order": 2,
+      "class_id": 24,
+      "class_name": "waw",
+      "xc": 0.59317,
+      "yc": 0.36063,
+      "w": 0.04678,
+      "h": 0.07515
+    },
+    {
+      "order": 3,
+      "class_id": 1,
+      "class_name": "ayn",
+      "xc": 0.59316,
+      "yc": 0.36069,
+      "w": 0.04353,
+      "h": 0.07422
+    },
+    {
+      "order": 4,
+      "class_id": 13,
+      "class_name": "lam",
+      "xc": 0.56558,
+      "yc": 0.35137,
+      "w": 0.02997,
+      "h": 0.07844
+    },
+    {
+      "order": 5,
+      "class_id": 17,
+      "class_name": "ra",
+      "xc": 0.56433,
+      "yc": 0.72977,
+      "w": 0.04456,
+      "h": 0.09189
+    },
+    {
+      "order": 6,
+      "class_id": 6,
+      "class_name": "fa",
+      "xc": 0.55304,
+      "yc": 0.65516,
+      "w": 0.05378,
+      "h": 0.09186
+    },
+    {
+      "order": 7,
+      "class_id": 13,
+      "class_name": "lam",
+      "xc": 0.53129,
+      "yc": 0.65271,
+      "w": 0.0345,
+      "h": 0.08936
+    },
+    {
+      "order": 8,
+      "class_id": 17,
+      "class_name": "ra",
+      "xc": 0.52345,
+      "yc": 0.34903,
+      "w": 0.04403,
+      "h": 0.09787
+    },
+    {
+      "order": 9,
+      "class_id": 2,
+      "class_name": "ba",
+      "xc": 0.52325,
+      "yc": 0.34931,
+      "w": 0.04503,
+      "h": 0.09605
+    },
+    {
+      "order": 10,
+      "class_id": 24,
+      "class_name": "waw",
+      "xc": 0.50923,
+      "yc": 0.72239,
+      "w": 0.0557,
+      "h": 0.08688
+    },
+    {
+      "order": 11,
+      "class_id": 9,
+      "class_name": "ha",
+      "xc": 0.49134,
+      "yc": 0.34329,
+      "w": 0.04093,
+      "h": 0.09831
+    },
+    {
+      "order": 12,
+      "class_id": 0,
+      "class_name": "alif",
+      "xc": 0.49053,
+      "yc": 0.34233,
+      "w": 0.04352,
+      "h": 0.10198
+    },
+    {
+      "order": 13,
+      "class_id": 24,
+      "class_name": "waw",
+      "xc": 0.46614,
+      "yc": 0.72565,
+      "w": 0.04583,
+      "h": 0.0852
+    },
+    {
+      "order": 14,
+      "class_id": 24,
+      "class_name": "waw",
+      "xc": 0.45811,
+      "yc": 0.87336,
+      "w": 0.05028,
+      "h": 0.08543
+    },
+    {
+      "order": 15,
+      "class_id": 6,
+      "class_name": "fa",
+      "xc": 0.45275,
+      "yc": 0.33313,
+      "w": 0.04677,
+      "h": 0.09377
+    },
+    {
+      "order": 16,
+      "class_id": 16,
+      "class_name": "qaf",
+      "xc": 0.45204,
+      "yc": 0.33339,
+      "w": 0.04486,
+      "h": 0.09417
+    },
+    {
+      "order": 17,
+      "class_id": 9,
+      "class_name": "ha",
+      "xc": 0.45148,
+      "yc": 0.33151,
+      "w": 0.045,
+      "h": 0.0962
+    },
+    {
+      "order": 18,
+      "class_id": 9,
+      "class_name": "ha",
+      "xc": 0.43802,
+      "yc": 0.62355,
+      "w": 0.04243,
+      "h": 0.08813
+    },
+    {
+      "order": 19,
+      "class_id": 24,
+      "class_name": "waw",
+      "xc": 0.42753,
+      "yc": 0.72195,
+      "w": 0.04915,
+      "h": 0.08833
+    },
+    {
+      "order": 20,
+      "class_id": 9,
+      "class_name": "ha",
+      "xc": 0.42317,
+      "yc": 0.33272,
+      "w": 0.04605,
+      "h": 0.10458
+    },
+    {
+      "order": 21,
+      "class_id": 13,
+      "class_name": "lam",
+      "xc": 0.41422,
+      "yc": 0.87321,
+      "w": 0.04265,
+      "h": 0.1166
+    },
+    {
+      "order": 22,
+      "class_id": 9,
+      "class_name": "ha",
+      "xc": 0.41268,
+      "yc": 0.62481,
+      "w": 0.03665,
+      "h": 0.08817
+    },
+    {
+      "order": 23,
+      "class_id": 13,
+      "class_name": "lam",
+      "xc": 0.40901,
+      "yc": 0.62273,
+      "w": 0.03374,
+      "h": 0.08253
+    },
+    {
+      "order": 24,
+      "class_id": 9,
+      "class_name": "ha",
+      "xc": 0.40513,
+      "yc": 0.29735,
+      "w": 0.04476,
+      "h": 0.10394
+    },
+    {
+      "order": 25,
+      "class_id": 13,
+      "class_name": "lam",
+      "xc": 0.40446,
+      "yc": 0.29599,
+      "w": 0.04717,
+      "h": 0.10368
+    },
+    {
+      "order": 26,
+      "class_id": 13,
+      "class_name": "lam",
+      "xc": 0.37711,
+      "yc": 0.86081,
+      "w": 0.04484,
+      "h": 0.0859
+    },
+    {
+      "order": 27,
+      "class_id": 3,
+      "class_name": "dal",
+      "xc": 0.37698,
+      "yc": 0.86259,
+      "w": 0.04534,
+      "h": 0.08382
+    },
+    {
+      "order": 28,
+      "class_id": 13,
+      "class_name": "lam",
+      "xc": 0.34807,
+      "yc": 0.62071,
+      "w": 0.04389,
+      "h": 0.09765
+    },
+    {
+      "order": 29,
+      "class_id": 21,
+      "class_name": "ta",
+      "xc": 0.34098,
+      "yc": 0.86055,
+      "w": 0.0468,
+      "h": 0.08622
+    },
+    {
+      "order": 30,
+      "class_id": 15,
+      "class_name": "nun",
+      "xc": 0.30188,
+      "yc": 0.83868,
+      "w": 0.03993,
+      "h": 0.07432
+    },
+    {
+      "order": 31,
+      "class_id": 2,
+      "class_name": "ba",
+      "xc": 0.29066,
+      "yc": 0.84028,
+      "w": 0.04191,
+      "h": 0.08828
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "image_path": "ZSIJ 71/images/im0093196.jpg",
+  "dataset": "inscriptions2",
+  "inscription_siglum": "ZSIJ 71",
+  "direction": "BOUSTROPHEDON",
+  "transliteration": "l ʿly bn ns²dʾl",
+  "translation": "By ʿly son of Ns²dʾl",
+  "annotated_at": "2026-09-08T01:22:47.979953",
+  "label_file": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\labels\\im0093196.txt",
+  "image_copy": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\images\\im0093196.jpg",
+  "boxes": []
+}

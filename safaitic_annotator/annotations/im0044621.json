@@ -1,0 +1,94 @@
+{
+  "image_path": "ZSIJ 120/images/im0044621.jpg",
+  "dataset": "inscriptions2",
+  "inscription_siglum": "ZSIJ 120",
+  "direction": "BOUSTROPHEDON",
+  "transliteration": "l ʿwṣ bn ṣbḥ h- dr s¹nnt h- s¹ṭh ḫl m l ḥ",
+  "translation": "—",
+  "annotated_at": "2026-09-09T11:30:38.579713",
+  "label_file": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\labels\\im0044621.txt",
+  "image_copy": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\images\\im0044621.jpg",
+  "boxes": [
+    {
+      "order": 1,
+      "class_id": 10,
+      "class_name": "hha",
+      "xc": 0.74673,
+      "yc": 0.54733,
+      "w": 0.1113,
+      "h": 0.24687
+    },
+    {
+      "order": 2,
+      "class_id": 2,
+      "class_name": "ba",
+      "xc": 0.65727,
+      "yc": 0.51991,
+      "w": 0.15002,
+      "h": 0.29937
+    },
+    {
+      "order": 3,
+      "class_id": 13,
+      "class_name": "lam",
+      "xc": 0.60823,
+      "yc": 0.24252,
+      "w": 0.0578,
+      "h": 0.13975
+    },
+    {
+      "order": 4,
+      "class_id": 0,
+      "class_name": "alif",
+      "xc": 0.57967,
+      "yc": 0.64446,
+      "w": 0.15885,
+      "h": 0.3872
+    },
+    {
+      "order": 5,
+      "class_id": 0,
+      "class_name": "alif",
+      "xc": 0.54411,
+      "yc": 0.4634,
+      "w": 0.14842,
+      "h": 0.20718
+    },
+    {
+      "order": 6,
+      "class_id": 7,
+      "class_name": "gim",
+      "xc": 0.53483,
+      "yc": 0.25366,
+      "w": 0.08126,
+      "h": 0.10076
+    },
+    {
+      "order": 7,
+      "class_id": 15,
+      "class_name": "nun",
+      "xc": 0.5153,
+      "yc": 0.63975,
+      "w": 0.06314,
+      "h": 0.11663
+    },
+    {
+      "order": 8,
+      "class_id": 13,
+      "class_name": "lam",
+      "xc": 0.4478,
+      "yc": 0.51011,
+      "w": 0.06055,
+      "h": 0.16602
+    },
+    {
+      "order": 9,
+      "class_id": 2,
+      "class_name": "ba",
+      "xc": 0.28538,
+      "yc": 0.29899,
+      "w": 0.10401,
+      "h": 0.14149
+    }
+  ]
+}

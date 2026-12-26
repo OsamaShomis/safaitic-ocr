@@ -1,0 +1,139 @@
+{
+  "image_path": "AAEK 246/images/0341_AAEK_246_01.jpg",
+  "dataset": "inscriptions2",
+  "inscription_siglum": "AAEK 246",
+  "direction": "BOUSTROPHEDON",
+  "transliteration": "—",
+  "translation": "—",
+  "annotated_at": "2026-09-09T11:41:26.469297",
+  "label_file": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\labels\\0341_AAEK_246_01.txt",
+  "image_copy": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\images\\0341_AAEK_246_01.jpg",
+  "boxes": [
+    {
+      "order": 1,
+      "class_id": 2,
+      "class_name": "ba",
+      "xc": 0.84147,
+      "yc": 0.61672,
+      "w": 0.07438,
+      "h": 0.11244
+    },
+    {
+      "order": 2,
+      "class_id": 1,
+      "class_name": "ayn",
+      "xc": 0.72887,
+      "yc": 0.59073,
+      "w": 0.03661,
+      "h": 0.0478
+    },
+    {
+      "order": 3,
+      "class_id": 15,
+      "class_name": "nun",
+      "xc": 0.7082,
+      "yc": 0.33571,
+      "w": 0.06098,
+      "h": 0.13181
+    },
+    {
+      "order": 4,
+      "class_id": 15,
+      "class_name": "nun",
+      "xc": 0.70619,
+      "yc": 0.79108,
+      "w": 0.04527,
+      "h": 0.05999
+    },
+    {
+      "order": 5,
+      "class_id": 1,
+      "class_name": "ayn",
+      "xc": 0.60919,
+      "yc": 0.40456,
+      "w": 0.05322,
+      "h": 0.0757
+    },
+    {
+      "order": 6,
+      "class_id": 15,
+      "class_name": "nun",
+      "xc": 0.58194,
+      "yc": 0.43157,
+      "w": 0.04849,
+      "h": 0.07752
+    },
+    {
+      "order": 7,
+      "class_id": 1,
+      "class_name": "ayn",
+      "xc": 0.57975,
+      "yc": 0.43346,
+      "w": 0.0459,
+      "h": 0.0744
+    },
+    {
+      "order": 8,
+      "class_id": 2,
+      "class_name": "ba",
+      "xc": 0.54273,
+      "yc": 0.44651,
+      "w": 0.07315,
+      "h": 0.13213
+    },
+    {
+      "order": 9,
+      "class_id": 1,
+      "class_name": "ayn",
+      "xc": 0.49277,
+      "yc": 0.4701,
+      "w": 0.04779,
+      "h": 0.07186
+    },
+    {
+      "order": 10,
+      "class_id": 2,
+      "class_name": "ba",
+      "xc": 0.4426,
+      "yc": 0.45983,
+      "w": 0.09024,
+      "h": 0.13406
+    },
+    {
+      "order": 11,
+      "class_id": 15,
+      "class_name": "nun",
+      "xc": 0.39271,
+      "yc": 0.45856,
+      "w": 0.03828,
+      "h": 0.07052
+    },
+    {
+      "order": 12,
+      "class_id": 20,
+      "class_name": "sin",
+      "xc": 0.38358,
+      "yc": 0.65771,
+      "w": 0.16404,
+      "h": 0.22221
+    },
+    {
+      "order": 13,
+      "class_id": 2,
+      "class_name": "ba",
+      "xc": 0.3524,
+      "yc": 0.43886,
+      "w": 0.10592,
+      "h": 0.14401
+    },
+    {
+      "order": 14,
+      "class_id": 15,
+      "class_name": "nun",
+      "xc": 0.28345,
+      "yc": 0.41645,
+      "w": 0.08388,
+      "h": 0.16618
+    }
+  ]
+}

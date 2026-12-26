@@ -1,0 +1,94 @@
+{
+  "image_path": "AAEK 3 __ASFF 361/images/0003_AAEK_3___ASFF_361_01.jpg",
+  "dataset": "inscriptions2",
+  "inscription_siglum": "AAEK 3 __ASFF 361",
+  "direction": "BOUSTROPHEDON",
+  "transliteration": "—",
+  "translation": "—",
+  "annotated_at": "2026-09-09T11:42:03.886186",
+  "label_file": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\labels\\0003_AAEK_3___ASFF_361_01.txt",
+  "image_copy": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\images\\0003_AAEK_3___ASFF_361_01.jpg",
+  "boxes": [
+    {
+      "order": 1,
+      "class_id": 0,
+      "class_name": "alif",
+      "xc": 0.737,
+      "yc": 0.48246,
+      "w": 0.15452,
+      "h": 0.24457
+    },
+    {
+      "order": 2,
+      "class_id": 10,
+      "class_name": "hha",
+      "xc": 0.73623,
+      "yc": 0.48292,
+      "w": 0.15391,
+      "h": 0.24343
+    },
+    {
+      "order": 3,
+      "class_id": 0,
+      "class_name": "alif",
+      "xc": 0.64223,
+      "yc": 0.49422,
+      "w": 0.1841,
+      "h": 0.43411
+    },
+    {
+      "order": 4,
+      "class_id": 15,
+      "class_name": "nun",
+      "xc": 0.57275,
+      "yc": 0.52535,
+      "w": 0.06053,
+      "h": 0.13127
+    },
+    {
+      "order": 5,
+      "class_id": 2,
+      "class_name": "ba",
+      "xc": 0.51497,
+      "yc": 0.57283,
+      "w": 0.10671,
+      "h": 0.18227
+    },
+    {
+      "order": 6,
+      "class_id": 20,
+      "class_name": "sin",
+      "xc": 0.51361,
+      "yc": 0.57611,
+      "w": 0.11278,
+      "h": 0.20223
+    },
+    {
+      "order": 7,
+      "class_id": 14,
+      "class_name": "mim",
+      "xc": 0.4045,
+      "yc": 0.61846,
+      "w": 0.18631,
+      "h": 0.3097
+    },
+    {
+      "order": 8,
+      "class_id": 2,
+      "class_name": "ba",
+      "xc": 0.40264,
+      "yc": 0.61881,
+      "w": 0.18507,
+      "h": 0.3033
+    },
+    {
+      "order": 9,
+      "class_id": 15,
+      "class_name": "nun",
+      "xc": 0.29615,
+      "yc": 0.65466,
+      "w": 0.0728,
+      "h": 0.14061
+    }
+  ]
+}

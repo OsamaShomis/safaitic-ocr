@@ -1,0 +1,85 @@
+{
+  "image_path": "AAEK 244/images/0339_AAEK_244_01.jpg",
+  "dataset": "inscriptions2",
+  "inscription_siglum": "AAEK 244",
+  "direction": "BOUSTROPHEDON",
+  "transliteration": "l mdʾ bn ḫr bn gmr bn zdʾl",
+  "translation": "By Mdʾ son of Ḫr son of Gmr son of Zdʾl",
+  "annotated_at": "2026-09-09T11:33:52.665939",
+  "label_file": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\labels\\0339_AAEK_244_01.txt",
+  "image_copy": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\images\\0339_AAEK_244_01.jpg",
+  "boxes": [
+    {
+      "order": 1,
+      "class_id": 15,
+      "class_name": "nun",
+      "xc": 0.944,
+      "yc": 0.37635,
+      "w": 0.05121,
+      "h": 0.09752
+    },
+    {
+      "order": 2,
+      "class_id": 18,
+      "class_name": "shin",
+      "xc": 0.82387,
+      "yc": 0.55038,
+      "w": 0.12886,
+      "h": 0.19837
+    },
+    {
+      "order": 3,
+      "class_id": 2,
+      "class_name": "ba",
+      "xc": 0.67634,
+      "yc": 0.56464,
+      "w": 0.17416,
+      "h": 0.19977
+    },
+    {
+      "order": 4,
+      "class_id": 4,
+      "class_name": "dhal",
+      "xc": 0.56628,
+      "yc": 0.56047,
+      "w": 0.10849,
+      "h": 0.21745
+    },
+    {
+      "order": 5,
+      "class_id": 0,
+      "class_name": "alif",
+      "xc": 0.44033,
+      "yc": 0.16426,
+      "w": 0.18264,
+      "h": 0.32384
+    },
+    {
+      "order": 6,
+      "class_id": 14,
+      "class_name": "mim",
+      "xc": 0.43495,
+      "yc": 0.53067,
+      "w": 0.0991,
+      "h": 0.11926
+    },
+    {
+      "order": 7,
+      "class_id": 20,
+      "class_name": "sin",
+      "xc": 0.43454,
+      "yc": 0.53095,
+      "w": 0.10012,
+      "h": 0.12183
+    },
+    {
+      "order": 8,
+      "class_id": 15,
+      "class_name": "nun",
+      "xc": 0.33601,
+      "yc": 0.4798,
+      "w": 0.05506,
+      "h": 0.10336
+    }
+  ]
+}

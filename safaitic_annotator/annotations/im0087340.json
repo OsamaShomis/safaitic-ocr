@@ -1,0 +1,94 @@
+{
+  "image_path": "ZSSH 6/images/im0087340.jpg",
+  "dataset": "inscriptions2",
+  "inscription_siglum": "ZSSH 6",
+  "direction": "BOUSTROPHEDON",
+  "transliteration": "l hṭrd bn nh",
+  "translation": "By Hṭrd son of Nh",
+  "annotated_at": "2026-09-08T01:36:48.530120",
+  "label_file": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\labels\\im0087340.txt",
+  "image_copy": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\images\\im0087340.jpg",
+  "boxes": [
+    {
+      "order": 1,
+      "class_id": 13,
+      "class_name": "lam",
+      "xc": 0.11101018310465172,
+      "yc": 0.41230769230769226,
+      "w": 0.06505713056365636,
+      "h": 0.3261538461538462
+    },
+    {
+      "order": 2,
+      "class_id": 9,
+      "class_name": "ha",
+      "xc": 0.18226323086484675,
+      "yc": 0.39692307692307693,
+      "w": 0.07331835349237462,
+      "h": 0.34153846153846157
+    },
+    {
+      "order": 3,
+      "class_id": 23,
+      "class_name": "tta",
+      "xc": 0.28604484390687,
+      "yc": 0.4146153846153846,
+      "w": 0.15283262418128796,
+      "h": 0.3338461538461539
+    },
+    {
+      "order": 4,
+      "class_id": 17,
+      "class_name": "ra",
+      "xc": 0.41306114643591335,
+      "yc": 0.3969230769230769,
+      "w": 0.08467753501936223,
+      "h": 0.2953846153846154
+    },
+    {
+      "order": 5,
+      "class_id": 3,
+      "class_name": "dal",
+      "xc": 0.47708562413347994,
+      "yc": 0.3615384615384616,
+      "w": 0.07848161782282359,
+      "h": 0.2892307692307693
+    },
+    {
+      "order": 6,
+      "class_id": 2,
+      "class_name": "ba",
+      "xc": 0.5679590763493809,
+      "yc": 0.36615384615384616,
+      "w": 0.11565712100205572,
+      "h": 0.15692307692307694
+    },
+    {
+      "order": 7,
+      "class_id": 15,
+      "class_name": "nun",
+      "xc": 0.6423100827078453,
+      "yc": 0.34923076923076923,
+      "w": 0.05369794903666869,
+      "h": 0.09230769230769231
+    },
+    {
+      "order": 8,
+      "class_id": 9,
+      "class_name": "ha",
+      "xc": 0.667610077927045,
+      "yc": 0.3330769230769231,
+      "w": 0.07744896495673376,
+      "h": 0.25384615384615383
+    },
+    {
+      "order": 9,
+      "class_id": 15,
+      "class_name": "nun",
+      "xc": 0.7192427212315342,
+      "yc": 0.37153846153846154,
+      "w": 0.05059999043839947,
+      "h": 0.07538461538461538
+    }
+  ]
+}

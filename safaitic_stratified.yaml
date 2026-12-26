@@ -1,0 +1,5 @@
+path: E:/مشاريع/image_prosccing_pro/safaitic_ocr/data/stratified_val_dataset
+train: val/images
+val: val/images
+nc: 28
+names: ['alif', 'ba', 'gim', 'dal', 'dhal', 'ha', 'waw', 'zayn', 'hha', 'tta', 'ya', 'kaf', 'lam', 'mim', 'nun', 'sin', 'ayn', 'fa', 'sad', 'qaf', 'ra', 'shin', 'ta', 'tha', 'kha', 'dhad', 'za', 'ghayn']

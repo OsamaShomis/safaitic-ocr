@@ -1,0 +1,102 @@
+{
+  "image_path": "AAEK 1/images/0001_AAEK_1_01.jpg",
+  "inscription_siglum": "AAEK 1",
+  "direction": "RTL",
+  "transliteration": "l ʾḥlm bn s¹lm",
+  "translation": "By ʾḥlm son of S¹lm",
+  "annotated_at": "2026-09-01T22:16:05.875128",
+  "label_file": "E:\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\labels\\0001_AAEK_1_01.txt",
+  "image_copy": "E:\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\images\\0001_AAEK_1_01.jpg",
+  "boxes": [
+    {
+      "order": 1,
+      "class_id": 14,
+      "class_name": "mim",
+      "xc": 0.460268,
+      "yc": 0.594056,
+      "w": 0.122644,
+      "h": 0.221171
+    },
+    {
+      "order": 2,
+      "class_id": 13,
+      "class_name": "lam",
+      "xc": 0.768944,
+      "yc": 0.486179,
+      "w": 0.108544,
+      "h": 0.195997
+    },
+    {
+      "order": 3,
+      "class_id": 14,
+      "class_name": "mim",
+      "xc": 0.866034,
+      "yc": 0.418102,
+      "w": 0.143707,
+      "h": 0.197864
+    },
+    {
+      "order": 4,
+      "class_id": 13,
+      "class_name": "lam",
+      "xc": 0.089701,
+      "yc": 0.530802,
+      "w": 0.053156,
+      "h": 0.329114
+    },
+    {
+      "order": 5,
+      "class_id": 0,
+      "class_name": "alif",
+      "xc": 0.174419,
+      "yc": 0.53924,
+      "w": 0.089701,
+      "h": 0.362869
+    },
+    {
+      "order": 6,
+      "class_id": 10,
+      "class_name": "hha",
+      "xc": 0.274086,
+      "yc": 0.579325,
+      "w": 0.10299,
+      "h": 0.265823
+    },
+    {
+      "order": 7,
+      "class_id": 6,
+      "class_name": "fa",
+      "xc": 0.358804,
+      "yc": 0.606751,
+      "w": 0.053156,
+      "h": 0.312236
+    },
+    {
+      "order": 8,
+      "class_id": 2,
+      "class_name": "ba",
+      "xc": 0.559801,
+      "yc": 0.594093,
+      "w": 0.076412,
+      "h": 0.185654
+    },
+    {
+      "order": 9,
+      "class_id": 15,
+      "class_name": "nun",
+      "xc": 0.621262,
+      "yc": 0.572995,
+      "w": 0.059801,
+      "h": 0.101266
+    },
+    {
+      "order": 10,
+      "class_id": 20,
+      "class_name": "sin",
+      "xc": 0.681063,
+      "yc": 0.532911,
+      "w": 0.099668,
+      "h": 0.181435
+    }
+  ]
+}

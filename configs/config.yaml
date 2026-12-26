@@ -1,0 +1,49 @@
+# إعدادات تشغيل OCR الصفائي؛ المخرج native Old North Arabian Unicode.
+
+paths:
+  workspace_dir: "."
+  font_path: "fonts/NotoSansOldNorthArabian-Regular.ttf"
+  charset_path: "data/charset/safaitic_unicode_charset.py"
+  annotation_dir: "data/annotations"
+  checkpoint_dir: "outputs/checkpoints"
+  tensorboard_dir: "outputs/runs"
+  output_samples_dir: "outputs/samples"
+
+output:
+  target_field: "native_text"
+  latin_reference_field: "latin_reference"
+  script: "Old North Arabian"
+  unicode_range: "U+10A80-U+10A9F"
+  latin_is_training_target: false
+  utf8: true
+
+safaitic:
+  glyph_count: 28
+  variant: "common"
+  supported_variants: ["common", "fine", "formal", "square"]
+
+image:
+  height: 64
+  channels: 1
+  max_width: 1024
+  keep_original: true
+  preserve_aspect_ratio: true
+
+training:
+  batch_size: 16
+  gradient_accumulation_steps: 2
+  learning_rate: 0.001
+  epochs: 100
+  num_workers: 0
+  use_amp: true
+  patience: 10
+  seed: 42
+  target: "native_text"
+
+data_generation:
+  enabled: true
+  num_synthetic_samples: 3000
+  min_sequence_len: 2
+  max_sequence_len: 20
+  font_path: "fonts/NotoSansOldNorthArabian-Regular.ttf"
+  target_script: "old_north_arabian_unicode"

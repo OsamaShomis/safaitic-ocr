@@ -1,0 +1,49 @@
+{
+  "image_path": "AAEK 74/images/im0037550.jpg",
+  "dataset": "inscriptions2",
+  "inscription_siglum": "AAEK 74",
+  "direction": "BOUSTROPHEDON",
+  "transliteration": "l byt",
+  "translation": "By Byt",
+  "annotated_at": "2026-09-07T23:04:24.126859",
+  "label_file": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\labels\\im0037550.txt",
+  "image_copy": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\images\\im0037550.jpg",
+  "boxes": [
+    {
+      "order": 1,
+      "class_id": 21,
+      "class_name": "ta",
+      "xc": 0.615,
+      "yc": 0.46076923076923076,
+      "w": 0.08307692307692309,
+      "h": 0.11230769230769225
+    },
+    {
+      "order": 2,
+      "class_id": 25,
+      "class_name": "ya",
+      "xc": 0.5561538461538462,
+      "yc": 0.47461538461538466,
+      "w": 0.09,
+      "h": 0.22307692307692303
+    },
+    {
+      "order": 3,
+      "class_id": 2,
+      "class_name": "ba",
+      "xc": 0.4690384615384615,
+      "yc": 0.4592307692307693,
+      "w": 0.0865384615384615,
+      "h": 0.13999999999999999
+    },
+    {
+      "order": 4,
+      "class_id": 13,
+      "class_name": "lam",
+      "xc": 0.4113461538461539,
+      "yc": 0.49769230769230766,
+      "w": 0.08884615384615385,
+      "h": 0.2138461538461538
+    }
+  ]
+}

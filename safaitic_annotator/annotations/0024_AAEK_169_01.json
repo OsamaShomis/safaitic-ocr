@@ -1,0 +1,48 @@
+{
+  "image_path": "AAEK 169/images/0024_AAEK_169_01.jpg",
+  "inscription_siglum": "AAEK 169",
+  "direction": "BOUSTROPHEDON",
+  "transliteration": "l tʾm",
+  "translation": "By Tʾm",
+  "annotated_at": "2026-09-07T17:34:37.008347",
+  "label_file": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\labels\\0024_AAEK_169_01.txt",
+  "image_copy": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\images\\0024_AAEK_169_01.jpg",
+  "boxes": [
+    {
+      "order": 1,
+      "class_id": 13,
+      "class_name": "lam",
+      "xc": 0.11377625000000002,
+      "yc": 0.42549666666666663,
+      "w": 0.1431775,
+      "h": 0.2936266666666667
+    },
+    {
+      "order": 2,
+      "class_id": 21,
+      "class_name": "ta",
+      "xc": 0.24990124999999996,
+      "yc": 0.415145,
+      "w": 0.1995925,
+      "h": 0.32962
+    },
+    {
+      "order": 3,
+      "class_id": 14,
+      "class_name": "mim",
+      "xc": 0.70625,
+      "yc": 0.44270833333333337,
+      "w": 0.31562499999999993,
+      "h": 0.47708333333333336
+    },
+    {
+      "order": 4,
+      "class_id": 0,
+      "class_name": "alif",
+      "xc": 0.44765625,
+      "yc": 0.4239583333333333,
+      "w": 0.37031250000000004,
+      "h": 0.7270833333333334
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "image_path": "AAEK 232/images/0040_AAEK_232_01.jpg",
+  "dataset": "inscriptions2",
+  "inscription_siglum": "AAEK 232",
+  "direction": "BOUSTROPHEDON",
+  "transliteration": "l mdʾ bn ḫr bn gmr bn zdʾl",
+  "translation": "By Mdʾ son of Ḫr son of Gmr son of Zdʾl",
+  "annotated_at": "2026-09-09T11:32:53.299446",
+  "label_file": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\labels\\0040_AAEK_232_01.txt",
+  "image_copy": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\images\\0040_AAEK_232_01.jpg",
+  "boxes": [
+    {
+      "order": 1,
+      "class_id": 1,
+      "class_name": "ayn",
+      "xc": 0.93401,
+      "yc": 0.33147,
+      "w": 0.13198,
+      "h": 0.19169
+    },
+    {
+      "order": 2,
+      "class_id": 21,
+      "class_name": "ta",
+      "xc": 0.90174,
+      "yc": 0.51866,
+      "w": 0.07207,
+      "h": 0.09094
+    },
+    {
+      "order": 3,
+      "class_id": 0,
+      "class_name": "alif",
+      "xc": 0.8379,
+      "yc": 0.51563,
+      "w": 0.11267,
+      "h": 0.16048
+    },
+    {
+      "order": 4,
+      "class_id": 9,
+      "class_name": "ha",
+      "xc": 0.7175,
+      "yc": 0.55373,
+      "w": 0.07296,
+      "h": 0.14359
+    },
+    {
+      "order": 5,
+      "class_id": 1,
+      "class_name": "ayn",
+      "xc": 0.67309,
+      "yc": 0.57208,
+      "w": 0.05848,
+      "h": 0.08622
+    },
+    {
+      "order": 6,
+      "class_id": 0,
+      "class_name": "alif",
+      "xc": 0.67198,
+      "yc": 0.57194,
+      "w": 0.05538,
+      "h": 0.08846
+    },
+    {
+      "order": 7,
+      "class_id": 15,
+      "class_name": "nun",
+      "xc": 0.63398,
+      "yc": 0.58224,
+      "w": 0.03714,
+      "h": 0.06619
+    },
+    {
+      "order": 8,
+      "class_id": 14,
+      "class_name": "mim",
+      "xc": 0.5932,
+      "yc": 0.60241,
+      "w": 0.09168,
+      "h": 0.13978
+    },
+    {
+      "order": 9,
+      "class_id": 13,
+      "class_name": "lam",
+      "xc": 0.45013,
+      "yc": 0.80369,
+      "w": 0.05747,
+      "h": 0.07511
+    },
+    {
+      "order": 10,
+      "class_id": 26,
+      "class_name": "zayn",
+      "xc": 0.44897,
+      "yc": 0.80305,
+      "w": 0.05878,
+      "h": 0.07397
+    },
+    {
+      "order": 11,
+      "class_id": 3,
+      "class_name": "dal",
+      "xc": 0.43577,
+      "yc": 0.57772,
+      "w": 0.05615,
+      "h": 0.11588
+    },
+    {
+      "order": 12,
+      "class_id": 16,
+      "class_name": "qaf",
+      "xc": 0.43498,
+      "yc": 0.57541,
+      "w": 0.053,
+      "h": 0.10591
+    },
+    {
+      "order": 13,
+      "class_id": 15,
+      "class_name": "nun",
+      "xc": 0.39388,
+      "yc": 0.5705,
+      "w": 0.03193,
+      "h": 0.0431
+    },
+    {
+      "order": 14,
+      "class_id": 0,
+      "class_name": "alif",
+      "xc": 0.36265,
+      "yc": 0.56527,
+      "w": 0.04682,
+      "h": 0.06818
+    },
+    {
+      "order": 15,
+      "class_id": 21,
+      "class_name": "ta",
+      "xc": 0.3166,
+      "yc": 0.54976,
+      "w": 0.05862,
+      "h": 0.0891
+    },
+    {
+      "order": 16,
+      "class_id": 9,
+      "class_name": "ha",
+      "xc": 0.27028,
+      "yc": 0.529,
+      "w": 0.06314,
+      "h": 0.13693
+    },
+    {
+      "order": 17,
+      "class_id": 25,
+      "class_name": "ya",
+      "xc": 0.23812,
+      "yc": 0.5217,
+      "w": 0.0577,
+      "h": 0.10905
+    },
+    {
+      "order": 18,
+      "class_id": 10,
+      "class_name": "hha",
+      "xc": 0.17049,
+      "yc": 0.49545,
+      "w": 0.11066,
+      "h": 0.24049
+    },
+    {
+      "order": 19,
+      "class_id": 9,
+      "class_name": "ha",
+      "xc": 0.09985,
+      "yc": 0.49792,
+      "w": 0.09396,
+      "h": 0.29176
+    }
+  ]
+}

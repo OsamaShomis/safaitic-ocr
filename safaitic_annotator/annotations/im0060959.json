@@ -1,0 +1,94 @@
+{
+  "image_path": "WH 3899/images/im0060959.jpg",
+  "dataset": "inscriptions2",
+  "inscription_siglum": "WH 3899",
+  "direction": "BOUSTROPHEDON",
+  "transliteration": "l yqm bn mlk",
+  "translation": "By Yqm son of Mlk",
+  "annotated_at": "2026-09-07T23:36:07.056000",
+  "label_file": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\labels\\im0060959.txt",
+  "image_copy": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\images\\im0060959.jpg",
+  "boxes": [
+    {
+      "order": 1,
+      "class_id": 13,
+      "class_name": "lam",
+      "xc": 0.25211538461538463,
+      "yc": 0.4430769230769231,
+      "w": 0.05423076923076922,
+      "h": 0.23076923076923078
+    },
+    {
+      "order": 2,
+      "class_id": 25,
+      "class_name": "ya",
+      "xc": 0.2959615384615385,
+      "yc": 0.44153846153846155,
+      "w": 0.06576923076923075,
+      "h": 0.25230769230769234
+    },
+    {
+      "order": 3,
+      "class_id": 16,
+      "class_name": "qaf",
+      "xc": 0.35538461538461535,
+      "yc": 0.42692307692307696,
+      "w": 0.07615384615384618,
+      "h": 0.3092307692307692
+    },
+    {
+      "order": 4,
+      "class_id": 18,
+      "class_name": "shin",
+      "xc": 0.6623076923076923,
+      "yc": 0.39076923076923076,
+      "w": 0.06461538461538463,
+      "h": 0.15384615384615385
+    },
+    {
+      "order": 5,
+      "class_id": 14,
+      "class_name": "mim",
+      "xc": 0.5688461538461538,
+      "yc": 0.37384615384615383,
+      "w": 0.05999999999999994,
+      "h": 0.12923076923076926
+    },
+    {
+      "order": 6,
+      "class_id": 13,
+      "class_name": "lam",
+      "xc": 0.6103846153846154,
+      "yc": 0.38769230769230767,
+      "w": 0.03923076923076918,
+      "h": 0.16615384615384615
+    },
+    {
+      "order": 7,
+      "class_id": 15,
+      "class_name": "nun",
+      "xc": 0.5175,
+      "yc": 0.4023076923076923,
+      "w": 0.026538461538461566,
+      "h": 0.0723076923076923
+    },
+    {
+      "order": 8,
+      "class_id": 2,
+      "class_name": "ba",
+      "xc": 0.4782692307692308,
+      "yc": 0.3923076923076923,
+      "w": 0.061153846153846114,
+      "h": 0.09846153846153849
+    },
+    {
+      "order": 9,
+      "class_id": 14,
+      "class_name": "mim",
+      "xc": 0.4263461538461539,
+      "yc": 0.42230769230769233,
+      "w": 0.09576923076923077,
+      "h": 0.1430769230769231
+    }
+  ]
+}

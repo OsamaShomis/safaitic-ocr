@@ -1,0 +1,265 @@
+{
+  "script": "Safaitic",
+  "source": "user_attached_zip",
+  "source_files": 56,
+  "class_count": 28,
+  "variants": [
+    "normal",
+    "square"
+  ],
+  "yolo_policy": "normal and square are visual variants of the same class_id, not separate classes",
+  "classes": [
+    {
+      "class_id": 0,
+      "name": "ha",
+      "unicode": "U+10A80",
+      "normal": "safaitic_glyphs_attached/normal/00_ha.svg",
+      "square": "safaitic_glyphs_attached/square/00_ha.svg",
+      "source_normal": "attached_alphabet_inspection/الابجدية/Safaitic_ha.svg",
+      "source_square": "attached_alphabet_inspection/الابجدية/Safaitic_ha_square.svg"
+    },
+    {
+      "class_id": 1,
+      "name": "lam",
+      "unicode": "U+10A81",
+      "normal": "safaitic_glyphs_attached/normal/01_lam.svg",
+      "square": "safaitic_glyphs_attached/square/01_lam.svg",
+      "source_normal": "attached_alphabet_inspection/الابجدية/Safaitic_lam.svg",
+      "source_square": "attached_alphabet_inspection/الابجدية/Safaitic_lam_square.svg"
+    },
+    {
+      "class_id": 2,
+      "name": "hha",
+      "unicode": "U+10A82",
+      "normal": "safaitic_glyphs_attached/normal/02_hha.svg",
+      "square": "safaitic_glyphs_attached/square/02_hha.svg",
+      "source_normal": "attached_alphabet_inspection/الابجدية/Safaitic_hha.svg",
+      "source_square": "attached_alphabet_inspection/الابجدية/Safaitic_hha_square.svg"
+    },
+    {
+      "class_id": 3,
+      "name": "mim",
+      "unicode": "U+10A83",
+      "normal": "safaitic_glyphs_attached/normal/03_mim.svg",
+      "square": "safaitic_glyphs_attached/square/03_mim.svg",
+      "source_normal": "attached_alphabet_inspection/الابجدية/Safaitic_mim.svg",
+      "source_square": "attached_alphabet_inspection/الابجدية/Safaitic_mim_square.svg"
+    },
+    {
+      "class_id": 4,
+      "name": "qaf",
+      "unicode": "U+10A84",
+      "normal": "safaitic_glyphs_attached/normal/04_qaf.svg",
+      "square": "safaitic_glyphs_attached/square/04_qaf.svg",
+      "source_normal": "attached_alphabet_inspection/الابجدية/Safaitic_qaf.svg",
+      "source_square": "attached_alphabet_inspection/الابجدية/Safaitic_qaf_square.svg"
+    },
+    {
+      "class_id": 5,
+      "name": "waw",
+      "unicode": "U+10A85",
+      "normal": "safaitic_glyphs_attached/normal/05_waw.svg",
+      "square": "safaitic_glyphs_attached/square/05_waw.svg",
+      "source_normal": "attached_alphabet_inspection/الابجدية/Safaitic_waw.svg",
+      "source_square": "attached_alphabet_inspection/الابجدية/Safaitic_waw_square.svg"
+    },
+    {
+      "class_id": 6,
+      "name": "shin",
+      "unicode": "U+10A86",
+      "normal": "safaitic_glyphs_attached/normal/06_shin.svg",
+      "square": "safaitic_glyphs_attached/square/06_shin.svg",
+      "source_normal": "attached_alphabet_inspection/الابجدية/Safaitic_shin.svg",
+      "source_square": "attached_alphabet_inspection/الابجدية/Safaitic_shin_square.svg"
+    },
+    {
+      "class_id": 7,
+      "name": "ra",
+      "unicode": "U+10A87",
+      "normal": "safaitic_glyphs_attached/normal/07_ra.svg",
+      "square": "safaitic_glyphs_attached/square/07_ra.svg",
+      "source_normal": "attached_alphabet_inspection/الابجدية/Safaitic_ra.svg",
+      "source_square": "attached_alphabet_inspection/الابجدية/Safaitic_ra_square.svg"
+    },
+    {
+      "class_id": 8,
+      "name": "ba",
+      "unicode": "U+10A88",
+      "normal": "safaitic_glyphs_attached/normal/08_ba.svg",
+      "square": "safaitic_glyphs_attached/square/08_ba.svg",
+      "source_normal": "attached_alphabet_inspection/الابجدية/Safaitic_ba.svg",
+      "source_square": "attached_alphabet_inspection/الابجدية/Safaitic_ba_square.svg"
+    },
+    {
+      "class_id": 9,
+      "name": "ta",
+      "unicode": "U+10A89",
+      "normal": "safaitic_glyphs_attached/normal/09_ta.svg",
+      "square": "safaitic_glyphs_attached/square/09_ta.svg",
+      "source_normal": "attached_alphabet_inspection/الابجدية/Safaitic_ta.svg",
+      "source_square": "attached_alphabet_inspection/الابجدية/Safaitic_ta_square.svg"
+    },
+    {
+      "class_id": 10,
+      "name": "sin",
+      "unicode": "U+10A8A",
+      "normal": "safaitic_glyphs_attached/normal/10_sin.svg",
+      "square": "safaitic_glyphs_attached/square/10_sin.svg",
+      "source_normal": "attached_alphabet_inspection/الابجدية/Safaitic_sin.svg",
+      "source_square": "attached_alphabet_inspection/الابجدية/Safaitic_sin_square.svg"
+    },
+    {
+      "class_id": 11,
+      "name": "kaf",
+      "unicode": "U+10A8B",
+      "normal": "safaitic_glyphs_attached/normal/11_kaf.svg",
+      "square": "safaitic_glyphs_attached/square/11_kaf.svg",
+      "source_normal": "attached_alphabet_inspection/الابجدية/Safaitic_kaf.svg",
+      "source_square": "attached_alphabet_inspection/الابجدية/Safaitic_kaf_square.svg"
+    },
+    {
+      "class_id": 12,
+      "name": "nun",
+      "unicode": "U+10A8C",
+      "normal": "safaitic_glyphs_attached/normal/12_nun.svg",
+      "square": "safaitic_glyphs_attached/square/12_nun.svg",
+      "source_normal": "attached_alphabet_inspection/الابجدية/Safaitic_nun.svg",
+      "source_square": "attached_alphabet_inspection/الابجدية/Safaitic_nun_square.svg"
+    },
+    {
+      "class_id": 13,
+      "name": "kha",
+      "unicode": "U+10A8D",
+      "normal": "safaitic_glyphs_attached/normal/13_kha.svg",
+      "square": "safaitic_glyphs_attached/square/13_kha.svg",
+      "source_normal": "attached_alphabet_inspection/الابجدية/Safaitic_kha.svg",
+      "source_square": "attached_alphabet_inspection/الابجدية/Safaitic_kha_square.svg"
+    },
+    {
+      "class_id": 14,
+      "name": "sad",
+      "unicode": "U+10A8E",
+      "normal": "safaitic_glyphs_attached/normal/14_sad.svg",
+      "square": "safaitic_glyphs_attached/square/14_sad.svg",
+      "source_normal": "attached_alphabet_inspection/الابجدية/Safaitic_sad.svg",
+      "source_square": "attached_alphabet_inspection/الابجدية/Safaitic_sad_square.svg"
+    },
+    {
+      "class_id": 15,
+      "name": "fa",
+      "unicode": "U+10A90",
+      "normal": "safaitic_glyphs_attached/normal/15_fa.svg",
+      "square": "safaitic_glyphs_attached/square/15_fa.svg",
+      "source_normal": "attached_alphabet_inspection/الابجدية/Safaitic_fa.svg",
+      "source_square": "attached_alphabet_inspection/الابجدية/Safaitic_fa_square.svg"
+    },
+    {
+      "class_id": 16,
+      "name": "alif",
+      "unicode": "U+10A91",
+      "normal": "safaitic_glyphs_attached/normal/16_alif.svg",
+      "square": "safaitic_glyphs_attached/square/16_alif.svg",
+      "source_normal": "attached_alphabet_inspection/الابجدية/Safaitic_alif.svg",
+      "source_square": "attached_alphabet_inspection/الابجدية/Safaitic_alif_square.svg"
+    },
+    {
+      "class_id": 17,
+      "name": "ayn",
+      "unicode": "U+10A92",
+      "normal": "safaitic_glyphs_attached/normal/17_ayn.svg",
+      "square": "safaitic_glyphs_attached/square/17_ayn.svg",
+      "source_normal": "attached_alphabet_inspection/الابجدية/Safaitic_ayn.svg",
+      "source_square": "attached_alphabet_inspection/الابجدية/Safaitic_ayn_square.svg"
+    },
+    {
+      "class_id": 18,
+      "name": "dad",
+      "unicode": "U+10A93",
+      "normal": "safaitic_glyphs_attached/normal/18_dad.svg",
+      "square": "safaitic_glyphs_attached/square/18_dad.svg",
+      "source_normal": "attached_alphabet_inspection/الابجدية/Safaitic_dad.svg",
+      "source_square": "attached_alphabet_inspection/الابجدية/Safaitic_dad_square.svg"
+    },
+    {
+      "class_id": 19,
+      "name": "gim",
+      "unicode": "U+10A94",
+      "normal": "safaitic_glyphs_attached/normal/19_gim.svg",
+      "square": "safaitic_glyphs_attached/square/19_gim.svg",
+      "source_normal": "attached_alphabet_inspection/الابجدية/Safaitic_gim.svg",
+      "source_square": "attached_alphabet_inspection/الابجدية/Safaitic_gim_square.svg"
+    },
+    {
+      "class_id": 20,
+      "name": "dal",
+      "unicode": "U+10A95",
+      "normal": "safaitic_glyphs_attached/normal/20_dal.svg",
+      "square": "safaitic_glyphs_attached/square/20_dal.svg",
+      "source_normal": "attached_alphabet_inspection/الابجدية/Safaitic_dal.svg",
+      "source_square": "attached_alphabet_inspection/الابجدية/Safaitic_dal_square.svg"
+    },
+    {
+      "class_id": 21,
+      "name": "ghayn",
+      "unicode": "U+10A96",
+      "normal": "safaitic_glyphs_attached/normal/21_ghayn.svg",
+      "square": "safaitic_glyphs_attached/square/21_ghayn.svg",
+      "source_normal": "attached_alphabet_inspection/الابجدية/Safaitic_ghayn.svg",
+      "source_square": "attached_alphabet_inspection/الابجدية/Safaitic_ghayn_square.svg"
+    },
+    {
+      "class_id": 22,
+      "name": "tta",
+      "unicode": "U+10A97",
+      "normal": "safaitic_glyphs_attached/normal/22_tta.svg",
+      "square": "safaitic_glyphs_attached/square/22_tta.svg",
+      "source_normal": "attached_alphabet_inspection/الابجدية/Safaitic_tta.svg",
+      "source_square": "attached_alphabet_inspection/الابجدية/Safaitic_tta_square.svg"
+    },
+    {
+      "class_id": 23,
+      "name": "zayn",
+      "unicode": "U+10A98",
+      "normal": "safaitic_glyphs_attached/normal/23_zayn.svg",
+      "square": "safaitic_glyphs_attached/square/23_zayn.svg",
+      "source_normal": "attached_alphabet_inspection/الابجدية/Safaitic_zayn.svg",
+      "source_square": "attached_alphabet_inspection/الابجدية/Safaitic_zayn_square.svg"
+    },
+    {
+      "class_id": 24,
+      "name": "dhal",
+      "unicode": "U+10A99",
+      "normal": "safaitic_glyphs_attached/normal/24_dhal.svg",
+      "square": "safaitic_glyphs_attached/square/24_dhal.svg",
+      "source_normal": "attached_alphabet_inspection/الابجدية/Safaitic_dhal.svg",
+      "source_square": "attached_alphabet_inspection/الابجدية/Safaitic_dhal_square.svg"
+    },
+    {
+      "class_id": 25,
+      "name": "ya",
+      "unicode": "U+10A9A",
+      "normal": "safaitic_glyphs_attached/normal/25_ya.svg",
+      "square": "safaitic_glyphs_attached/square/25_ya.svg",
+      "source_normal": "attached_alphabet_inspection/الابجدية/Safaitic_ya.svg",
+      "source_square": "attached_alphabet_inspection/الابجدية/Safaitic_ya_square.svg"
+    },
+    {
+      "class_id": 26,
+      "name": "tha",
+      "unicode": "U+10A9B",
+      "normal": "safaitic_glyphs_attached/normal/26_tha.svg",
+      "square": "safaitic_glyphs_attached/square/26_tha.svg",
+      "source_normal": "attached_alphabet_inspection/الابجدية/Safaitic_tha.svg",
+      "source_square": "attached_alphabet_inspection/الابجدية/Safaitic_tha_square.svg"
+    },
+    {
+      "class_id": 27,
+      "name": "za",
+      "unicode": "U+10A9C",
+      "normal": "safaitic_glyphs_attached/normal/27_za.svg",
+      "square": "safaitic_glyphs_attached/square/27_za.svg",
+      "source_normal": "attached_alphabet_inspection/الابجدية/Safaitic_za.svg",
+      "source_square": "attached_alphabet_inspection/الابجدية/Safaitic_za_square.svg"
+    }
+  ]
+}

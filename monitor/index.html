@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Safaitic OCR - Training Monitor</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 24px;
+            background:
+                radial-gradient(circle at top left, #18202b 0%, #0b0f14 35%, #07090c 100%);
+            color: #e8edf3;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 1700px;
+            margin: auto;
+        }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 34px;
+            font-weight: 700;
+            letter-spacing: .5px;
+        }
+
+        .header p {
+            color: #7f8b99;
+            margin: 8px 0 14px;
+        }
+
+        #connection {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 30px;
+            background: #16251d;
+            color: #63e58c;
+            font-size: 13px;
+        }
+
+        #connection.error {
+            background: #321719;
+            color: #ff7078;
+        }
+
+        .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        /* TOP CARDS */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .card {
+            background: rgba(18, 23, 29, .92);
+            border: 1px solid #252d36;
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
+        }
+
+        .stat {
+            text-align: center;
+            min-height: 115px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .stat-title {
+            color: #7f8b99;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #f2f5f8;
+        }
+
+        .stat-sub {
+            color: #65717e;
+            font-size: 11px;
+            margin-top: 6px;
+        }
+
+        /* PROGRESS */
+        .progress-card {
+            margin-bottom: 16px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .progress-percent {
+            color: #72a7ff;
+            font-weight: 600;
+        }
+
+        .progress {
+            height: 12px;
+            background: #090c10;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #252d36;
+        }
+
+        #progressBar {
+            height: 100%;
+            width: 0%;
+            border-radius: 20px;
+            background: linear-gradient(90deg, #4b8cff, #72d6ff);
+            transition: width .5s ease;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            color: #66727e;
+            font-size: 11px;
+            margin-top: 8px;
+        }
+
+        /* CHARTS */
+        .charts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .chart-card {
+            min-height: 360px;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .badge {
+            font-size: 10px;
+            padding: 5px 8px;
+            border-radius: 6px;
+            background: #171d25;
+            color: #7f8b99;
+        }
+
+        canvas {
+            width: 100%;
+            height: 290px;
+            display: block;
+        }
+
+        /* INFORMATION */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .info-item {
+            background: #0c1015;
+            border: 1px solid #202832;
+            border-radius: 8px;
+            padding: 13px;
+        }
+
+        .info-label {
+            color: #697582;
+            font-size: 11px;
+            margin-bottom: 6px;
+        }
+
+        .info-value {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* IMAGES */
+        .images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .image-card {
+            min-height: 300px;
+        }
+
+        .image-title {
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .image-description {
+            color: #687582;
+            font-size: 11px;
+            margin-bottom: 12px;
+        }
+
+        .image-wrapper {
+            background: #050608;
+            border-radius: 8px;
+            border: 1px solid #202832;
+            overflow: hidden;
+            min-height: 220px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .image-wrapper img {
+            display: block;
+            max-width: 100%;
+            max-height: 500px;
+            object-fit: contain;
+        }
+
+        .waiting {
+            color: #5f6b77;
+            font-size: 13px;
+            padding: 50px;
+            text-align: center;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            color: #505b66;
+            font-size: 11px;
+            padding: 20px;
+        }
+
+        @media(max-width: 1100px) {
+            .cards {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .info-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 700px) {
+            body {
+                padding: 10px;
+            }
+
+            .cards,
+            .charts,
+            .images,
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <div class="header">
+            <h1>Safaitic OCR</h1>
+            <p>YOLOv8 Small Pretraining Monitor</p>
+
+            <div id="connection">
+                <span class="dot"></span>
+                <span id="connectionText">Connecting...</span>
+            </div>
+        </div>
+
+
+        <!-- MAIN STATS -->
+        <div class="cards">
+
+            <div class="card stat">
+                <div class="stat-title">Current Chunk</div>
+                <div class="stat-value" id="chunk">--</div>
+                <div class="stat-sub" id="level">Training Level</div>
+            </div>
+
+            <div class="card stat">
+                <div class="stat-title">Epoch</div>
+                <div class="stat-value" id="epoch">--</div>
+                <div class="stat-sub" id="epochInfo">Current Epoch</div>
+            </div>
+
+            <div class="card stat">
+                <div class="stat-title">mAP @ 50</div>
+                <div class="stat-value" id="map50">--</div>
+                <div class="stat-sub">Detection Accuracy</div>
+            </div>
+
+            <div class="card stat">
+                <div class="stat-title">mAP @ 50-95</div>
+                <div class="stat-value" id="map5095">--</div>
+                <div class="stat-sub">Main Evaluation Metric</div>
+            </div>
+
+            <div class="card stat">
+                <div class="stat-title">Precision</div>
+                <div class="stat-value" id="precision">--</div>
+                <div class="stat-sub">Prediction Quality</div>
+            </div>
+
+            <div class="card stat">
+                <div class="stat-title">Recall</div>
+                <div class="stat-value" id="recall">--</div>
+                <div class="stat-sub">Detection Coverage</div>
+            </div>
+
+        </div>
+
+
+        <!-- PROGRESS -->
+        <div class="card progress-card">
+
+            <div class="progress-header">
+                <div class="section-title">Training Progress</div>
+                <div class="progress-percent" id="progressPercent">0%</div>
+            </div>
+
+            <div class="progress">
+                <div id="progressBar"></div>
+            </div>
+
+            <div class="progress-info">
+                <span id="progressLeft">Waiting for training data...</span>
+                <span id="lastUpdate">--</span>
+            </div>
+
+        </div>
+
+
+        <!-- CHARTS -->
+        <div class="charts">
+
+            <div class="card chart-card">
+
+                <div class="chart-header">
+                    <div class="section-title">Training & Validation Loss</div>
+                    <div class="badge">Live</div>
+                </div>
+
+                <canvas id="lossCanvas"></canvas>
+
+            </div>
+
+
+            <div class="card chart-card">
+
+                <div class="chart-header">
+                    <div class="section-title">Detection Metrics</div>
+                    <div class="badge">mAP / Precision / Recall</div>
+                </div>
+
+                <canvas id="metricsCanvas"></canvas>
+
+            </div>
+
+        </div>
+
+
+        <!-- TRAINING INFORMATION -->
+        <div class="card" style="margin-bottom:16px">
+
+            <div class="section-title" style="margin-bottom:12px">
+                Training Information
+            </div>
+
+            <div class="info-grid">
+
+                <div class="info-item">
+                    <div class="info-label">Best mAP50-95</div>
+                    <div class="info-value" id="bestMap">--</div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-label">Best Epoch</div>
+                    <div class="info-value" id="bestEpoch">--</div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-label">Train Box Loss</div>
+                    <div class="info-value" id="trainBox">--</div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-label">Validation Box Loss</div>
+                    <div class="info-value" id="valBox">--</div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-label">Train Class Loss</div>
+                    <div class="info-value" id="trainCls">--</div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-label">Validation Class Loss</div>
+                    <div class="info-value" id="valCls">--</div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-label">Train DFL Loss</div>
+                    <div class="info-value" id="trainDfl">--</div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-label">Learning Rate</div>
+                    <div class="info-value" id="lr">--</div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- IMAGES -->
+        <div class="images">
+
+            <div class="card image-card">
+
+                <div class="image-title">Ground Truth</div>
+
+                <div class="image-description">
+                    Validation labels from the fixed validation set.
+                </div>
+
+                <div class="image-wrapper">
+                    <img id="labelsImage" alt="Ground Truth" style="display:none">
+
+                    <div id="labelsWaiting" class="waiting">
+                        Waiting for labels...
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="card image-card">
+
+                <div class="image-title">Model Predictions</div>
+
+                <div class="image-description">
+                    Latest predictions generated by YOLOv8.
+                </div>
+
+                <div class="image-wrapper">
+                    <img id="predImage" alt="Predictions" style="display:none">
+
+                    <div id="predWaiting" class="waiting">
+                        Waiting for predictions...
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer">
+            Auto-refresh: every 2 seconds · Safaitic OCR · YOLOv8 Small Pretraining
+        </div>
+
+    </div>
+
+
+    <script>
+
+        const API = "/api/training_data";
+
+        let previousChunk = null;
+
+
+        /* =========================================================
+           UTILITIES
+        ========================================================= */
+
+        function value(id, v, digits = 4) {
+
+            const el = document.getElementById(id);
+
+            if (
+                v === null ||
+                v === undefined ||
+                Number.isNaN(Number(v))
+            ) {
+                el.textContent = "--";
+                return;
+            }
+
+            el.textContent = Number(v).toFixed(digits);
+        }
+
+
+        function setConnection(ok, text) {
+
+            const box = document.getElementById("connection");
+            const label = document.getElementById("connectionText");
+
+            label.textContent = text;
+
+            if (ok) {
+                box.classList.remove("error");
+            } else {
+                box.classList.add("error");
+            }
+        }
+
+
+        /* =========================================================
+           CANVAS CHART
+        ========================================================= */
+
+        function drawChart(canvasId, labels, datasets, options = {}) {
+
+            const canvas = document.getElementById(canvasId);
+
+            const rect = canvas.getBoundingClientRect();
+
+            const dpr = window.devicePixelRatio || 1;
+
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+
+            const ctx = canvas.getContext("2d");
+
+            ctx.scale(dpr, dpr);
+
+            const width = rect.width;
+            const height = rect.height;
+
+            ctx.clearRect(0, 0, width, height);
+
+            if (!labels || labels.length === 0) {
+
+                ctx.fillStyle = "#4f5a65";
+                ctx.font = "13px Segoe UI";
+                ctx.textAlign = "center";
+
+                ctx.fillText(
+                    "Waiting for training data...",
+                    width / 2,
+                    height / 2
+                );
+
+                return;
+            }
+
+
+            const padding = {
+                left: 48,
+                right: 20,
+                top: 20,
+                bottom: 35
+            };
+
+            const chartWidth =
+                width - padding.left - padding.right;
+
+            const chartHeight =
+                height - padding.top - padding.bottom;
+
+
+            let allValues = [];
+
+            datasets.forEach(ds => {
+
+                ds.data.forEach(v => {
+
+                    if (Number.isFinite(v)) {
+                        allValues.push(v);
+                    }
+
+                });
+
+            });
+
+
+            if (allValues.length === 0) return;
+
+
+            let min = options.min !== undefined
+                ? options.min
+                : Math.min(...allValues);
+
+            let max = options.max !== undefined
+                ? options.max
+                : Math.max(...allValues);
+
+
+            if (min === max) {
+                max += 1;
+            }
+
+            const extra = (max - min) * 0.1;
+
+            if (options.min === undefined) {
+                min = Math.max(0, min - extra);
+            }
+
+            if (options.max === undefined) {
+                max += extra;
+            }
+
+
+            /* GRID */
+
+            ctx.font = "10px Segoe UI";
+            ctx.textAlign = "right";
+
+            for (let i = 0; i <= 5; i++) {
+
+                const y =
+                    padding.top +
+                    chartHeight -
+                    (i / 5) * chartHeight;
+
+                ctx.strokeStyle = "#1e252d";
+                ctx.lineWidth = 1;
+
+                ctx.beginPath();
+                ctx.moveTo(padding.left, y);
+                ctx.lineTo(width - padding.right, y);
+                ctx.stroke();
+
+
+                const val =
+                    min +
+                    (i / 5) * (max - min);
+
+                ctx.fillStyle = "#596572";
+
+                ctx.fillText(
+                    val.toFixed(2),
+                    padding.left - 8,
+                    y + 3
+                );
+            }
+
+
+            /* X AXIS */
+
+            ctx.textAlign = "center";
+
+            const step =
+                Math.max(
+                    1,
+                    Math.ceil(labels.length / 10)
+                );
+
+
+            labels.forEach((label, i) => {
+
+                if (i % step !== 0) return;
+
+                const x =
+                    padding.left +
+                    (i / Math.max(1, labels.length - 1))
+                    * chartWidth;
+
+                ctx.fillStyle = "#596572";
+
+                ctx.fillText(
+                    label,
+                    x,
+                    height - 12
+                );
+
+            });
+
+
+            /* DATA */
+
+            datasets.forEach(ds => {
+
+                ctx.beginPath();
+
+                let started = false;
+
+                ds.data.forEach((v, i) => {
+
+                    if (!Number.isFinite(v)) return;
+
+                    const x =
+                        padding.left +
+                        (i / Math.max(1, labels.length - 1))
+                        * chartWidth;
+
+                    const y =
+                        padding.top +
+                        chartHeight -
+                        ((v - min) / (max - min))
+                        * chartHeight;
+
+                    if (!started) {
+
+                        ctx.moveTo(x, y);
+                        started = true;
+
+                    } else {
+
+                        ctx.lineTo(x, y);
+
+                    }
+
+                });
+
+
+                ctx.strokeStyle = ds.color;
+                ctx.lineWidth = 2;
+
+                ctx.stroke();
+
+
+                /* Last point */
+
+                const lastIndex = ds.data.length - 1;
+
+                if (
+                    lastIndex >= 0 &&
+                    Number.isFinite(ds.data[lastIndex])
+                ) {
+
+                    const x =
+                        padding.left +
+                        (lastIndex / Math.max(1, labels.length - 1))
+                        * chartWidth;
+
+                    const y =
+                        padding.top +
+                        chartHeight -
+                        ((ds.data[lastIndex] - min) / (max - min))
+                        * chartHeight;
+
+                    ctx.beginPath();
+
+                    ctx.arc(x, y, 3, 0, Math.PI * 2);
+
+                    ctx.fillStyle = ds.color;
+
+                    ctx.fill();
+
+                }
+
+            });
+
+
+            /* LEGEND */
+
+            let legendX = padding.left;
+
+            datasets.forEach(ds => {
+
+                ctx.fillStyle = ds.color;
+
+                ctx.fillRect(
+                    legendX,
+                    5,
+                    12,
+                    3
+                );
+
+                ctx.fillStyle = "#8b96a1";
+
+                ctx.font = "10px Segoe UI";
+
+                ctx.textAlign = "left";
+
+                ctx.fillText(
+                    ds.label,
+                    legendX + 17,
+                    10
+                );
+
+                legendX += 100 + ds.label.length * 2;
+
+            });
+
+        }
+
+
+        /* =========================================================
+           UPDATE DASHBOARD
+        ========================================================= */
+
+        async function updateDashboard() {
+
+            try {
+
+                const response = await fetch(
+                    API + "?t=" + Date.now(),
+                    {
+                        cache: "no-store"
+                    }
+                );
+
+
+                if (!response.ok) {
+                    throw new Error(
+                        "HTTP " + response.status
+                    );
+                }
+
+
+                const data = await response.json();
+
+
+                if (!data.success) {
+
+                    setConnection(
+                        false,
+                        "Waiting for training data"
+                    );
+
+                    return;
+                }
+
+
+                setConnection(
+                    true,
+                    "Live · Connected"
+                );
+
+
+                /* ===============================
+                   BASIC INFO
+                =============================== */
+
+                document.getElementById("chunk")
+                    .textContent = data.chunk || "--";
+
+
+                document.getElementById("level")
+                    .textContent =
+                    data.level
+                        ? "Level " + data.level
+                        : "Training Level";
+
+
+                document.getElementById("epoch")
+                    .textContent =
+                    data.epoch !== null
+                        ? data.epoch
+                        : "--";
+
+
+                document.getElementById("epochInfo")
+                    .textContent =
+                    "of " + (data.epochs_per_chunk || 10) +
+                    " epochs";
+
+
+                value(
+                    "map50",
+                    data.metrics.map50
+                );
+
+                value(
+                    "map5095",
+                    data.metrics.map50_95
+                );
+
+                value(
+                    "precision",
+                    data.metrics.precision
+                );
+
+                value(
+                    "recall",
+                    data.metrics.recall
+                );
+
+
+                /* ===============================
+                   PROGRESS
+                =============================== */
+
+                const progress =
+                    Math.max(
+                        0,
+                        Math.min(
+                            100,
+                            Number(data.progress || 0)
+                        )
+                    );
+
+
+                document.getElementById("progressBar")
+                    .style.width = progress + "%";
+
+
+                document.getElementById("progressPercent")
+                    .textContent =
+                    progress.toFixed(1) + "%";
+
+
+                document.getElementById("progressLeft")
+                    .textContent =
+                    data.status
+                        ? data.status
+                        : "Training";
+
+
+                document.getElementById("lastUpdate")
+                    .textContent =
+                    "Updated " +
+                    new Date().toLocaleTimeString();
+
+
+                /* ===============================
+                   TRAINING INFORMATION
+                =============================== */
+
+                value(
+                    "bestMap",
+                    data.best.map50_95
+                );
+
+                document.getElementById("bestEpoch")
+                    .textContent =
+                    data.best.epoch ?? "--";
+
+
+                value(
+                    "trainBox",
+                    data.loss.train_box
+                );
+
+                value(
+                    "valBox",
+                    data.loss.val_box
+                );
+
+                value(
+                    "trainCls",
+                    data.loss.train_cls
+                );
+
+                value(
+                    "valCls",
+                    data.loss.val_cls
+                );
+
+                value(
+                    "trainDfl",
+                    data.loss.train_dfl
+                );
+
+                value(
+                    "lr",
+                    data.learning_rate,
+                    8
+                );
+
+
+                /* ===============================
+                   LOSS CHART
+                =============================== */
+
+                drawChart(
+                    "lossCanvas",
+                    data.history.epochs,
+                    [
+                        {
+                            label: "Train Box",
+                            data: data.history.train_box,
+                            color: "#ff6b81"
+                        },
+                        {
+                            label: "Val Box",
+                            data: data.history.val_box,
+                            color: "#5da9ff"
+                        },
+                        {
+                            label: "Train Cls",
+                            data: data.history.train_cls,
+                            color: "#ffd166"
+                        },
+                        {
+                            label: "Val Cls",
+                            data: data.history.val_cls,
+                            color: "#7ee787"
+                        }
+                    ]
+                );
+
+
+                /* ===============================
+                   METRICS CHART
+                =============================== */
+
+                drawChart(
+                    "metricsCanvas",
+                    data.history.epochs,
+                    [
+                        {
+                            label: "mAP50",
+                            data: data.history.map50,
+                            color: "#64d8cb"
+                        },
+                        {
+                            label: "mAP50-95",
+                            data: data.history.map50_95,
+                            color: "#b18cff"
+                        },
+                        {
+                            label: "Precision",
+                            data: data.history.precision,
+                            color: "#ffb86b"
+                        },
+                        {
+                            label: "Recall",
+                            data: data.history.recall,
+                            color: "#74c0fc"
+                        }
+                    ],
+                    {
+                        min: 0,
+                        max: 1
+                    }
+                );
+
+
+                /* ===============================
+                   IMAGES
+                =============================== */
+
+                if (data.images.labels) {
+
+                    const img =
+                        document.getElementById("labelsImage");
+
+                    img.onload = function () {
+
+                        img.style.display = "block";
+
+                        document.getElementById(
+                            "labelsWaiting"
+                        ).style.display = "none";
+
+                    };
+
+                    img.src =
+                        data.images.labels +
+                        "?t=" + Date.now();
+
+                }
+
+
+                if (data.images.pred) {
+
+                    const img =
+                        document.getElementById("predImage");
+
+                    img.onload = function () {
+
+                        img.style.display = "block";
+
+                        document.getElementById(
+                            "predWaiting"
+                        ).style.display = "none";
+
+                    };
+
+                    img.src =
+                        data.images.pred +
+                        "?t=" + Date.now();
+
+                }
+
+
+                previousChunk = data.chunk;
+
+
+            } catch (error) {
+
+                console.error(
+                    "Dashboard error:",
+                    error
+                );
+
+
+                setConnection(
+                    false,
+                    "Connection error"
+                );
+
+            }
+
+        }
+
+
+        /* =========================================================
+           START
+        ========================================================= */
+
+        updateDashboard();
+
+
+        /*
+            IMPORTANT:
+            The page does NOT reload.
+        
+            Only the data is requested every 2 seconds.
+        */
+
+        setInterval(
+            updateDashboard,
+            2000
+        );
+
+
+        /* Redraw charts when browser size changes */
+
+        window.addEventListener(
+            "resize",
+            updateDashboard
+        );
+
+    </script>
+
+</body>
+
+</html>

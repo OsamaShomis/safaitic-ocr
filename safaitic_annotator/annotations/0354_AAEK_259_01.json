@@ -1,0 +1,40 @@
+{
+  "image_path": "AAEK 259/images/0354_AAEK_259_01.jpg",
+  "dataset": "inscriptions2",
+  "inscription_siglum": "AAEK 259",
+  "direction": "BOUSTROPHEDON",
+  "transliteration": "—",
+  "translation": "—",
+  "annotated_at": "2026-09-09T11:41:41.150319",
+  "label_file": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\labels\\0354_AAEK_259_01.txt",
+  "image_copy": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\images\\0354_AAEK_259_01.jpg",
+  "boxes": [
+    {
+      "order": 1,
+      "class_id": 12,
+      "class_name": "kaf",
+      "xc": 0.59286,
+      "yc": 0.31775,
+      "w": 0.17918,
+      "h": 0.47625
+    },
+    {
+      "order": 2,
+      "class_id": 13,
+      "class_name": "lam",
+      "xc": 0.48435,
+      "yc": 0.34931,
+      "w": 0.17633,
+      "h": 0.43126
+    },
+    {
+      "order": 3,
+      "class_id": 13,
+      "class_name": "lam",
+      "xc": 0.27555,
+      "yc": 0.45711,
+      "w": 0.13911,
+      "h": 0.33026
+    }
+  ]
+}

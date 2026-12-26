@@ -1,0 +1,103 @@
+{
+  "image_path": "ZSIJ 54/images/im0041337.jpg",
+  "dataset": "inscriptions2",
+  "inscription_siglum": "ZSIJ 54",
+  "direction": "BOUSTROPHEDON",
+  "transliteration": "l kddh bn frzl",
+  "translation": "By Kddh son of Frzl",
+  "annotated_at": "2026-09-09T11:30:24.141523",
+  "label_file": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\labels\\im0041337.txt",
+  "image_copy": "E:\\مشاريع\\image_prosccing_pro\\safaitic_ocr\\data\\real_annotated\\images\\im0041337.jpg",
+  "boxes": [
+    {
+      "order": 1,
+      "class_id": 9,
+      "class_name": "ha",
+      "xc": 0.8743,
+      "yc": 0.75205,
+      "w": 0.10071,
+      "h": 0.11144
+    },
+    {
+      "order": 2,
+      "class_id": 2,
+      "class_name": "ba",
+      "xc": 0.63242,
+      "yc": 0.55444,
+      "w": 0.12757,
+      "h": 0.17768
+    },
+    {
+      "order": 3,
+      "class_id": 6,
+      "class_name": "fa",
+      "xc": 0.57183,
+      "yc": 0.47788,
+      "w": 0.09439,
+      "h": 0.19006
+    },
+    {
+      "order": 4,
+      "class_id": 15,
+      "class_name": "nun",
+      "xc": 0.51708,
+      "yc": 0.46941,
+      "w": 0.05812,
+      "h": 0.0972
+    },
+    {
+      "order": 5,
+      "class_id": 2,
+      "class_name": "ba",
+      "xc": 0.4827,
+      "yc": 0.44008,
+      "w": 0.10142,
+      "h": 0.15591
+    },
+    {
+      "order": 6,
+      "class_id": 9,
+      "class_name": "ha",
+      "xc": 0.41503,
+      "yc": 0.39712,
+      "w": 0.09465,
+      "h": 0.19473
+    },
+    {
+      "order": 7,
+      "class_id": 9,
+      "class_name": "ha",
+      "xc": 0.34754,
+      "yc": 0.40521,
+      "w": 0.07981,
+      "h": 0.15124
+    },
+    {
+      "order": 8,
+      "class_id": 0,
+      "class_name": "alif",
+      "xc": 0.34726,
+      "yc": 0.40502,
+      "w": 0.07835,
+      "h": 0.15324
+    },
+    {
+      "order": 9,
+      "class_id": 15,
+      "class_name": "nun",
+      "xc": 0.31102,
+      "yc": 0.37359,
+      "w": 0.08492,
+      "h": 0.16616
+    },
+    {
+      "order": 10,
+      "class_id": 24,
+      "class_name": "waw",
+      "xc": 0.19923,
+      "yc": 0.38744,
+      "w": 0.09446,
+      "h": 0.14911
+    }
+  ]
+}
